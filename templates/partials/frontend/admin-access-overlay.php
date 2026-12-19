@@ -12,6 +12,7 @@ echo \OCA\Flzibf\Vendor\Filzmann\Shared\Ui\AdminAccessOverlay::render([
         . '<p>' . $e($l->t('Native Nextcloud-Administration erteilt keinen fachlichen Vollzugriff. Es fehlt eine aktive app-lokale Freigabe.')) . '</p>'
         . '<p>' . $e($l->t('Freigaben können ausschließlich Mitglieder von Datenschutzbeauftragte erteilen oder widerrufen, höchstens für 24 Stunden.')) . '</p>',
     'section_class' => 'bq-card bq-access-card',
+    'section_content_wrap_class' => 'bq-access-card__content',
     'form_class' => 'bq-form',
     'manage_heading' => 'Freigabesteuerung',
     'manage_text' => $l->t('Ausschließlich Mitglieder der Gruppe Datenschutzbeauftragte dürfen aktuellen Nextcloud-Administrationskonten fachlichen Vollzugriff erteilen. Maximal 24 Stunden sind zulässig.'),
