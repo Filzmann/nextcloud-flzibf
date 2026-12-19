@@ -69,6 +69,9 @@ assert.match(mainScript, /flzBqFormatDateDe/)
 for (const rule of ['.bq-ibf-topnav', '[data-ibf-view-panel][hidden]', '.bq-ibf-icon-btn', '.bq-ibf-anmeldung-archived', '.bq-ibf-termin-row']) {
     assert.ok(css.includes(rule), 'CSS-Regel fehlt: ' + rule)
 }
+// Regression: hidden-Panels duerfen nicht an eine feste Container-ID gekoppelt sein
+// (Container ist #flzibf-app; ein verwaistes #bq-panel-ibf liess alle Panels dauerhaft sichtbar).
+assert.ok(!css.includes('#bq-panel-ibf'), 'CSS enthaelt veraltete Container-ID #bq-panel-ibf')
 // Overlay-Styles werden zur Laufzeit von js/shared/overlay.js injiziert
 assert.match(overlayScript, /\.flz-shared-overlay\{/)
 assert.match(overlayScript, /flz-shared-overlay-styles/)

@@ -432,11 +432,11 @@ div.bq-ibf-rte[contenteditable="true"] {
     outline-offset: 1px;
 }
 
-#bq-panel-ibf section[data-ibf-view-panel][hidden] {
+section[data-ibf-view-panel][hidden] {
     display: none;
 }
 
-#bq-panel-ibf tr[hidden] {
+tr[hidden] {
     display: none;
 }
 
