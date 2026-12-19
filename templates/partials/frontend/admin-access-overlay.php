@@ -7,7 +7,6 @@ echo \OCA\Flzibf\Vendor\Filzmann\Shared\Ui\AdminAccessOverlay::render([
     'id_prefix' => 'flz-ibf',
     'title' => $l->t('Zeitlich begrenzter Admin-Vollzugriff'),
     'close_label' => $l->t('Schließen'),
-    'close_icon' => '×',
     'warning_html' => '<p><strong>' . $e($l->t('Kein fachlicher Admin-Vollzugriff.')) . '</strong></p>'
         . '<p>' . $e($l->t('Native Nextcloud-Administration erteilt keinen fachlichen Vollzugriff. Es fehlt eine aktive app-lokale Freigabe.')) . '</p>'
         . '<p>' . $e($l->t('Freigaben können ausschließlich Mitglieder von Datenschutzbeauftragte erteilen oder widerrufen, höchstens für 24 Stunden.')) . '</p>',
