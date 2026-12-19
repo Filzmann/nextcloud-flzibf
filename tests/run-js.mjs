@@ -13,6 +13,7 @@ const template = [
     await read('templates/partials/frontend/hero.php'),
     await read('templates/partials/frontend/panel-ibf.php'),
     await read('templates/partials/frontend/admin-access-overlay.php'),
+    await read('templates/partials/admin/demo.php'),
 ].join('\n')
 // Das Admin-Access-Overlay wird als shared UI-Element (flz_shared) serverseitig gerendert;
 // die Overlay-internen Marker werden am gerenderten Partial geprueft.
@@ -20,6 +21,7 @@ const overlayHtml = execFileSync('php', ['-r', 'require $argv[1] . "/vendor/flz-
 const css = await read('css/style.css')
 const ibfScript = await read('js/ibf.js')
 const adminAccessScript = await read('js/admin-access.js')
+const adminDemoScript = await read('js/admin-demo.js')
 const overlayScript = await read('js/shared/overlay.js')
 const mainScript = await read('js/main.js')
 const routes = await read('appinfo/routes.php')
@@ -86,12 +88,26 @@ assert.match(overlayScript, /flz-shared-overlay-styles/)
 {
     const used = new Set()
     for (const m of template.matchAll(/\$l->t\('((?:[^'\\]|\\.)*)'\)/g)) used.add(m[1].replace(/\\'/g, "'"))
-    for (const src of [ibfScript, adminAccessScript]) {
+    for (const src of [ibfScript, adminAccessScript, adminDemoScript]) {
         for (const m of src.matchAll(/translate\('flzibf', '((?:[^'\\]|\\.)*)'/g)) used.add(m[1].replace(/\\'/g, "'"))
     }
     const missing = [...used].filter(k => !(k in l10nDe) || !(k in l10nEn))
     assert.deepEqual(missing, [], 'fehlende l10n-Keys (de/en): ' + missing.join(' | '))
 }
+// Demo-Content (DC-01): Admin-Partial + admin-demo.js — semantisch, aria-live, CSRF-Token, confirmed:true
+assert.match(template, /id="flzibf-admin-demo"/)
+assert.match(template, /id="flzibf-demo-status" role="status" aria-live="polite"/)
+assert.match(template, /id="flzibf-demo-notice" role="status" aria-live="polite" hidden/)
+assert.match(template, /id="flzibf-demo-install" type="button" class="primary" disabled/)
+assert.match(template, /id="flzibf-demo-cleanup" type="button" disabled/)
+assert.match(template, /script\('flzibf', 'admin-demo'\)/)
+assert.match(template, /data-install-url="<\?php p\(\$demoInstallUrl\); \?>"/)
+assert.doesNotMatch(adminDemoScript, /flzbqplanung|FlzBqPlanning/)
+assert.match(adminDemoScript, /\/apps\/flzibf\/api\/admin\/demo-pack\/install/)
+assert.match(adminDemoScript, /\/apps\/flzibf\/api\/admin\/demo-pack\/cleanup/)
+assert.match(adminDemoScript, /confirmed: true/)
+assert.match(adminDemoScript, /'requesttoken': window\.OC\.requestToken/)
+assert.match(adminDemoScript, /method: 'POST'/)
 console.log('flzibf static template/css/js/routes/l10n contracts passed')
 
 /* ---------- B: main.js + admin-access.js Smoke ---------- */

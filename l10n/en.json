@@ -559,6 +559,22 @@
         "„{title}“ liegt in der Vergangenheit und wird aus den aktiven Ansichten entfernt. Die Anmeldungen bleiben als Archiv in Nextcloud (und in der Gesamtübersicht) erhalten. In WordPress wird der Post samt Anmeldungen gelöscht.": "“{title}” is in the past and will be removed from the active views. Registrations remain as an archive in Nextcloud (and in the overall list). In WordPress the post including registrations is deleted.",
         "„{title}“ und ALLE Anmeldungen (personenbezogene Daten) werden endgültig gelöscht — in Nextcloud und via signiertem Rückkanal in WordPress (dort Post + Anmeldungen, DSGVO-Löschung).": "“{title}” and ALL registrations (personal data) will be permanently deleted — in Nextcloud and via signed return channel in WordPress (there post + registrations, GDPR deletion).",
         "Run-Level-Zuordnungen (gesamter Durchlauf) sind nur für interne PFKs möglich. Externe Dozentinnen werden pro Modul zugeordnet.": "Run-level assignments (entire course) are only possible for internal PFKs. External lecturers are assigned per module.",
-        "Speichern und neu": "Save and new"
+        "Speichern und neu": "Save and new",
+        "Demo-Inhalt": "Demo content",
+        "Das Demo-Pack legt zwei synthetische Demo-Fortbildungen mit Terminblöcken und Anmeldungen sowie das Demokonto flz-demo-ibf-anmeldung in der Demo-Gruppe flz-demo-ibf an. Es wird ausschließlich nach ausdrücklicher Bestätigung installiert und kann vollständig wieder aufgeräumt werden. Fremddaten werden dabei nicht verändert.": "The demo pack creates two synthetic demo trainings with date blocks and registrations plus the demo account flz-demo-ibf-anmeldung in the demo group flz-demo-ibf. It is installed only after explicit confirmation and can be fully cleaned up again. Third-party data is not modified.",
+        "Fremde Konten und schreibgeschützte Gruppen werden vor der ersten Änderung abgewiesen.": "Foreign accounts and read-only groups are rejected before the first change.",
+        "Demo-Pack ist aktiv.": "Demo pack is active.",
+        "Demo-Pack ist nicht aktiv.": "Demo pack is not active.",
+        "Ich bestätige die Installation synthetischer Demodaten.": "I confirm the installation of synthetic demo data.",
+        "Demo-Pack installieren": "Install demo pack",
+        "Ich bestätige die Entfernung der synthetischen Demodaten.": "I confirm the removal of the synthetic demo data.",
+        "Demo-Pack entfernen": "Remove demo pack",
+        "Demo-Pack wird installiert …": "Demo pack is being installed …",
+        "Synthetische Demo-Fortbildungen, -Termine und -Anmeldungen wurden angelegt.": "Synthetic demo trainings, date blocks and registrations were created.",
+        "Das Demo-Pack konnte nicht installiert werden.": "The demo pack could not be installed.",
+        "Demo-Pack wird entfernt …": "Demo pack is being removed …",
+        "Demo-Fortbildungen, -Anmeldungen und Demokonto wurden entfernt.": "Demo trainings, registrations and the demo account were removed.",
+        "Das Demo-Pack konnte nicht entfernt werden.": "The demo pack could not be removed.",
+        "Filzmann IBF": "Filzmann IBF"
     }
 }

@@ -44,7 +44,7 @@ tests/_data/
 /tests/acceptance/_data
 
 # Composer
-/vendor/
+/vendor/*
 composer.lock
 composer.phar
 tests/vendor-
@@ -62,3 +62,7 @@ build/
 # Nextcloud app specific
 appinfo/info.xml~
 *.user.ini
+
+# flz-shared Vendor-Bundle tracken
+!/vendor/flz-shared/
+!/vendor/flz-shared/**

@@ -560,6 +560,22 @@
         "„{title}“ liegt in der Vergangenheit und wird aus den aktiven Ansichten entfernt. Die Anmeldungen bleiben als Archiv in Nextcloud (und in der Gesamtübersicht) erhalten. In WordPress wird der Post samt Anmeldungen gelöscht.": "„{title}“ liegt in der Vergangenheit und wird aus den aktiven Ansichten entfernt. Die Anmeldungen bleiben als Archiv in Nextcloud (und in der Gesamtübersicht) erhalten. In WordPress wird der Post samt Anmeldungen gelöscht.",
         "„{title}“ und ALLE Anmeldungen (personenbezogene Daten) werden endgültig gelöscht — in Nextcloud und via signiertem Rückkanal in WordPress (dort Post + Anmeldungen, DSGVO-Löschung).": "„{title}“ und ALLE Anmeldungen (personenbezogene Daten) werden endgültig gelöscht — in Nextcloud und via signiertem Rückkanal in WordPress (dort Post + Anmeldungen, DSGVO-Löschung).",
         "Run-Level-Zuordnungen (gesamter Durchlauf) sind nur für interne PFKs möglich. Externe Dozentinnen werden pro Modul zugeordnet.": "Run-Level-Zuordnungen (gesamter Durchlauf) sind nur für interne PFKs möglich. Externe Dozentinnen werden pro Modul zugeordnet.",
-        "Speichern und neu": "Speichern und neu"
+        "Speichern und neu": "Speichern und neu",
+        "Demo-Inhalt": "Demo-Inhalt",
+        "Das Demo-Pack legt zwei synthetische Demo-Fortbildungen mit Terminblöcken und Anmeldungen sowie das Demokonto flz-demo-ibf-anmeldung in der Demo-Gruppe flz-demo-ibf an. Es wird ausschließlich nach ausdrücklicher Bestätigung installiert und kann vollständig wieder aufgeräumt werden. Fremddaten werden dabei nicht verändert.": "Das Demo-Pack legt zwei synthetische Demo-Fortbildungen mit Terminblöcken und Anmeldungen sowie das Demokonto flz-demo-ibf-anmeldung in der Demo-Gruppe flz-demo-ibf an. Es wird ausschließlich nach ausdrücklicher Bestätigung installiert und kann vollständig wieder aufgeräumt werden. Fremddaten werden dabei nicht verändert.",
+        "Fremde Konten und schreibgeschützte Gruppen werden vor der ersten Änderung abgewiesen.": "Fremde Konten und schreibgeschützte Gruppen werden vor der ersten Änderung abgewiesen.",
+        "Demo-Pack ist aktiv.": "Demo-Pack ist aktiv.",
+        "Demo-Pack ist nicht aktiv.": "Demo-Pack ist nicht aktiv.",
+        "Ich bestätige die Installation synthetischer Demodaten.": "Ich bestätige die Installation synthetischer Demodaten.",
+        "Demo-Pack installieren": "Demo-Pack installieren",
+        "Ich bestätige die Entfernung der synthetischen Demodaten.": "Ich bestätige die Entfernung der synthetischen Demodaten.",
+        "Demo-Pack entfernen": "Demo-Pack entfernen",
+        "Demo-Pack wird installiert …": "Demo-Pack wird installiert …",
+        "Synthetische Demo-Fortbildungen, -Termine und -Anmeldungen wurden angelegt.": "Synthetische Demo-Fortbildungen, -Termine und -Anmeldungen wurden angelegt.",
+        "Das Demo-Pack konnte nicht installiert werden.": "Das Demo-Pack konnte nicht installiert werden.",
+        "Demo-Pack wird entfernt …": "Demo-Pack wird entfernt …",
+        "Demo-Fortbildungen, -Anmeldungen und Demokonto wurden entfernt.": "Demo-Fortbildungen, -Anmeldungen und Demokonto wurden entfernt.",
+        "Das Demo-Pack konnte nicht entfernt werden.": "Das Demo-Pack konnte nicht entfernt werden.",
+        "Filzmann IBF": "Filzmann IBF"
     }
 }

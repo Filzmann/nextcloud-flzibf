@@ -32,6 +32,14 @@
   <background-jobs>
     <capabilities>/capabilities</capabilities>
   </background-jobs>
+  <commands>
+    <command>OCA\Flzibf\Command\SeedDemoCommand</command>
+    <command>OCA\Flzibf\Command\CleanupDemoCommand</command>
+  </commands>
+  <settings>
+    <admin>OCA\Flzibf\Settings\DemoAdminSettings</admin>
+    <admin-section>OCA\Flzibf\Settings\DemoSection</admin-section>
+  </settings>
   <standalone>true</standalone>
 
 </info>

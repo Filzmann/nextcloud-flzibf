@@ -7,6 +7,7 @@ namespace OCA\Flzibf\AppInfo;
 use OCA\Flzibf\Capability\IbfParticipantCountsCapability;
 use OCA\Flzibf\Capability\ProductFamilyCapability;
 use OCA\Flzibf\Contract\OrganizationSnapshotSource;
+use OCA\Flzibf\Listener\DemoContentStateChangedListener;
 use OCA\Flzibf\Listener\StandaloneNavigationListener;
 use OCA\Flzibf\Permission\IbfPermissionProviderListener;
 use OCA\Flzibf\Permission\IbfPermissionSourceInterface;
@@ -23,6 +24,7 @@ use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManager;
 use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManagerPolicy;
 use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessRepositoryInterface;
 use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessService;
+use OCA\Flzibf\Vendor\Filzmann\Shared\Event\DemoContentStateChangedEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterPersonalDataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
 use OCA\FlzPermissionMatrix\PublicApi\V1\RegisterPermissionProvidersEvent;
@@ -57,6 +59,9 @@ final class Application extends App implements IBootstrap
         $context->registerCapability(ProductFamilyCapability::class);
         $context->registerCapability(IbfParticipantCountsCapability::class);
         $context->registerEventListener(LoadAdditionalEntriesEvent::class, StandaloneNavigationListener::class);
+
+        // Gemeinsamer Demo-Content-Vertrag V1 (DC-01): zentraler Aktiv-/Deaktivierungs-Status wird app-eigen abgebildet.
+        $context->registerEventListener(DemoContentStateChangedEvent::class, DemoContentStateChangedListener::class);
 
         // Nur registrieren, wenn die Event-Klassen existieren (Provider-Apps fehlen = Standalone-Zustand)
         if (class_exists(RegisterPersonalDataProvidersEvent::class))
