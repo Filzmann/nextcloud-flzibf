@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use OCA\Flzibf\AppInfo\Application;
 
+script(Application::APP_ID, 'shared/app-shell');
 script(Application::APP_ID, 'shared/overlay');
 script(Application::APP_ID, 'admin-access');
 // main.js/style.css mit Cache-Buster (?v=filemtime) laden, damit kein gecachtes
@@ -44,7 +45,7 @@ $ibfStatusLabels = [
     'krank' => $l->t('krank'),
 ];
 ?>
-<main id="flzibf-app" class="bq-app" aria-labelledby="bq-page-title">
+<main id="flzibf-app" class="bq-app flz-app-shell" aria-labelledby="bq-page-title">
 <?php require __DIR__ . '/partials/frontend/hero.php'; ?>
     <?php if ($hasIbfAccess): ?>
 <?php require __DIR__ . '/partials/frontend/panel-ibf.php'; ?>

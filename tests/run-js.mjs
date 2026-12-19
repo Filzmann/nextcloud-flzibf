@@ -29,7 +29,8 @@ const l10nEn = JSON.parse(await read('l10n/en.json')).translations
 
 /* ---------- A: statische flzibf-Kontrakte ---------- */
 // Template: IBF-only-Seite, kein BQ-Tab, orgsuite-Host auf flzibf
-assert.match(template, /<main id="flzibf-app" class="bq-app"/)
+assert.match(template, /<main id="flzibf-app" class="bq-app flz-app-shell"/)
+assert.match(template, /script\(Application::APP_ID, 'shared\/app-shell'\)/, 'shared/app-shell fehlt in der Vorlage.')
 assert.match(template, /data-current-app="flzibf"/)
 assert.match(template, /use OCA\\Flzibf\\AppInfo\\Application;/)
 assert.doesNotMatch(template, /flzbqplanung|FlzBqPlanning|bq-tab-|hasBqAccess/, 'keine BQ-Reste im Template')
