@@ -1,8 +1,8 @@
     <?php if ($capabilities['ibfPlanning'] ?? false): ?>
-        <section class="bq-card" aria-label="<?php p($l->t('IBF-Fortbildungen aus WordPress')); ?>">
+        <section class="bq-card flz-box" aria-label="<?php p($l->t('IBF-Fortbildungen aus WordPress')); ?>">
             <h2><?php p($l->t('IBF-Fortbildungen')); ?></h2>
             <p><?php p($l->t('Synchronisierte Fortbildungen aus dem WordPress-Plugin flz_ibf_anmeldung inklusive Anmeldungen. Statusänderungen werden signiert an WordPress zurückgemeldet.')); ?></p>
-            <p class="bq-ibf-topnav" role="group" aria-label="<?php p($l->t('IBF-Ansichten')); ?>">
+            <p class="bq-ibf-topnav flz-buttonset" role="group" aria-label="<?php p($l->t('IBF-Ansichten')); ?>">
                 <button type="button" data-ibf-view="overview" aria-pressed="true"><?php p($l->t('Übersicht')); ?></button>
                 <button type="button" data-ibf-view="anmeldungen" aria-pressed="false"><?php p($l->t('Alle Anmeldungen')); ?></button>
                 <button type="button" data-ibf-view="form" data-ibf-new><?php p($l->t('Neue Fortbildung')); ?></button>
@@ -18,8 +18,8 @@
                 <?php else: ?>
                 <p id="bq-ibf-overview-empty" hidden><?php p($l->t('Noch keine Fortbildungen synchronisiert.')); ?></p>
                 <?php endif; ?>
-                <div class="bq-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Übersicht aller Fortbildungen')); ?>">
-                <table>
+                <div class="bq-table-wrap flz-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Übersicht aller Fortbildungen')); ?>">
+                <table class="flz-table">
                     <thead><tr><th scope="col"><?php p($l->t('Titel')); ?></th><th scope="col"><?php p($l->t('Kategorie')); ?></th><th scope="col"><?php p($l->t('Termine')); ?></th><th scope="col"><?php p($l->t('Ort')); ?></th><th scope="col"><?php p($l->t('Kapazität')); ?></th><th scope="col"><?php p($l->t('Anmeldeschluss')); ?></th><th scope="col"><?php p($l->t('Anzahl Anmeldungen')); ?></th><th scope="col"><?php p($l->t('Sichtbar')); ?></th><th scope="col"><?php p($l->t('Aktionen')); ?></th></tr></thead>
                     <tbody>
                     <?php foreach ($ibfFortbildungen as $ibfFb): ?>
@@ -48,7 +48,7 @@
             <?php /* Ansicht 2: Formular anlegen/bearbeiten */ ?>
             <section id="bq-ibf-view-form" data-ibf-view-panel="form" aria-label="<?php p($l->t('Fortbildung anlegen/bearbeiten')); ?>" hidden>
                 <p><button type="button" data-ibf-view="overview"><?php p($l->t('Zurück zur Übersicht')); ?></button></p>
-            <section class="bq-card" aria-label="<?php p($l->t('Fortbildung anlegen/bearbeiten')); ?>">
+            <section class="bq-card flz-box" aria-label="<?php p($l->t('Fortbildung anlegen/bearbeiten')); ?>">
                 <h2><?php p($l->t('Fortbildung anlegen/bearbeiten')); ?></h2>
                 <form id="bq-ibf-fortbildung-form" class="bq-form" data-ibf-fortbildung-form data-endpoint="/api/ibf/fortbildungen" data-method="POST" novalidate>
                     <fieldset class="bq-ibf-group">
@@ -103,8 +103,8 @@
             <section id="bq-ibf-view-teilnehmer" data-ibf-view-panel="teilnehmer" aria-label="<?php p($l->t('Teilnehmerverwaltung')); ?>" hidden>
                 <p><button type="button" data-ibf-view="overview"><?php p($l->t('Zurück zur Übersicht')); ?></button></p>
                 <h3 id="bq-ibf-teilnehmer-title"></h3>
-                <div class="bq-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Anmeldungen dieser Fortbildung')); ?>">
-                <table>
+                <div class="bq-table-wrap flz-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Anmeldungen dieser Fortbildung')); ?>">
+                <table class="flz-table">
                     <thead><tr><th scope="col"><?php p($l->t('Name')); ?></th><th scope="col"><?php p($l->t('E-Mail')); ?></th><th scope="col"><?php p($l->t('Status')); ?></th></tr></thead>
                     <tbody data-ibf-teilnehmer-rows></tbody>
                 </table>
@@ -131,8 +131,8 @@
                     </select>
                 </p>
                 <p id="bq-ibf-anmeldungen-count" role="status"><?php p($l->t('%s Anmeldungen', [count($ibfAnmeldungen)])); ?></p>
-                <div class="bq-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Alle Anmeldungen')); ?>">
-                <table>
+                <div class="bq-table-wrap flz-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Alle Anmeldungen')); ?>">
+                <table class="flz-table">
                     <thead><tr><th scope="col"><?php p($l->t('Fortbildung')); ?></th><th scope="col"><?php p($l->t('Name')); ?></th><th scope="col"><?php p($l->t('E-Mail')); ?></th><th scope="col"><?php p($l->t('Status')); ?></th><th scope="col"><?php p($l->t('Datum')); ?></th><th scope="col"><?php p($l->t('Notiz')); ?></th></tr></thead>
                     <tbody>
                     <?php foreach ($ibfAnmeldungen as $ibfAn): ?>

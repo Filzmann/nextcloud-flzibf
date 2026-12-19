@@ -49,7 +49,7 @@
         if (typeof document === 'undefined' || typeof document.createElement !== 'function') return null
         input.dataset.colorSwatches = '1'
         const wrap = document.createElement('span')
-        wrap.className = 'bq-color-swatches'
+        wrap.className = 'bq-color-swatches flz-buttonset'
         wrap.setAttribute('role', 'group')
         wrap.setAttribute('aria-label', translate('flzibf', 'Farbauswahl'))
         for (const preset of PRESETS) {
