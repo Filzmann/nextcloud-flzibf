@@ -1,0 +1,111 @@
+<?php
+
+declare(strict_types=1);
+
+namespace OCA\Flzibf\AppInfo;
+
+use OCA\Flzibf\Capability\IbfParticipantCountsCapability;
+use OCA\Flzibf\Capability\ProductFamilyCapability;
+use OCA\Flzibf\Contract\OrganizationSnapshotSource;
+use OCA\Flzibf\Listener\StandaloneNavigationListener;
+use OCA\Flzibf\Permission\IbfPermissionProviderListener;
+use OCA\Flzibf\Permission\IbfPermissionSourceInterface;
+use OCA\Flzibf\Permission\NextcloudIbfPermissionSource;
+use OCA\Flzibf\Privacy\IbfPrivacyProviderListener;
+use OCA\Flzibf\Privacy\IbfPrivacySource;
+use OCA\Flzibf\Privacy\IbfProcessingMetadataProviderListener;
+use OCA\Flzibf\Privacy\NextcloudIbfPrivacySource;
+use OCA\Flzibf\Service\UnifiedOrganizationSnapshotSource;
+use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\DbTemporaryAdminAccessRepository;
+use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\GroupTemporaryAdminAccessManagerPolicy;
+use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessChecker;
+use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManager;
+use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessManagerPolicy;
+use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessRepositoryInterface;
+use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessService;
+use OCA\FlzDataProtection\PublicApi\V1\RegisterPersonalDataProvidersEvent;
+use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
+use OCA\FlzPermissionMatrix\PublicApi\V1\RegisterPermissionProvidersEvent;
+use OCP\AppFramework\App;
+use OCP\AppFramework\Bootstrap\IBootContext;
+use OCP\AppFramework\Bootstrap\IBootstrap;
+use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCP\App\IAppManager;
+use OC\CapabilitiesManager;
+use OCP\IDBConnection;
+use OCP\IL10N;
+use OCP\INavigationManager;
+use OCP\IURLGenerator;
+use OCP\IUserSession;
+use OCP\Lock\ILockingProvider;
+use OCP\IGroupManager;
+use OCP\Navigation\Events\LoadAdditionalEntriesEvent;
+use Throwable;
+
+final class Application extends App implements IBootstrap
+{
+    public const APP_ID = 'flzibf';
+
+    public function __construct(array $urlParams = [])
+    {
+        require_once dirname(__DIR__, 2) . '/vendor/flz-shared/php/vendor/autoload.php';
+        parent::__construct(self::APP_ID, $urlParams);
+    }
+
+    public function register(IRegistrationContext $context): void
+    {
+        $context->registerCapability(ProductFamilyCapability::class);
+        $context->registerCapability(IbfParticipantCountsCapability::class);
+        $context->registerEventListener(LoadAdditionalEntriesEvent::class, StandaloneNavigationListener::class);
+
+        // Nur registrieren, wenn die Event-Klassen existieren (Provider-Apps fehlen = Standalone-Zustand)
+        if (class_exists(RegisterPersonalDataProvidersEvent::class))
+        {
+            $context->registerEventListener(RegisterPersonalDataProvidersEvent::class, IbfPrivacyProviderListener::class);
+        }
+
+        if (class_exists(RegisterProcessingMetadataProvidersEvent::class))
+        {
+            $context->registerEventListener(RegisterProcessingMetadataProvidersEvent::class, IbfProcessingMetadataProviderListener::class);
+        }
+
+        if (class_exists(RegisterPermissionProvidersEvent::class))
+        {
+            $context->registerEventListener(RegisterPermissionProvidersEvent::class, IbfPermissionProviderListener::class);
+        }
+
+        $context->registerServiceAlias(OrganizationSnapshotSource::class, UnifiedOrganizationSnapshotSource::class);
+        $context->registerServiceAlias(IbfPrivacySource::class, NextcloudIbfPrivacySource::class);
+        $context->registerServiceAlias(IbfPermissionSourceInterface::class, NextcloudIbfPermissionSource::class);
+        // App-lokaler Admin-Vollzugriff (ADR 0004) kommt aus dem Kategorie-A-Bundle;
+        // Tabelle und Manager-Gruppe bleiben app-lokal konfiguriert.
+        $context->registerService(DbTemporaryAdminAccessRepository::class, static fn($c): DbTemporaryAdminAccessRepository => new DbTemporaryAdminAccessRepository($c->get(IDBConnection::class), 'flzibf_admin_access', $c->get(ILockingProvider::class)));
+        $context->registerServiceAlias(TemporaryAdminAccessRepositoryInterface::class, DbTemporaryAdminAccessRepository::class);
+        $context->registerService(GroupTemporaryAdminAccessManagerPolicy::class, static fn($c): GroupTemporaryAdminAccessManagerPolicy => new GroupTemporaryAdminAccessManagerPolicy($c->get(IGroupManager::class), 'Datenschutzbeauftragte'));
+        $context->registerServiceAlias(TemporaryAdminAccessManagerPolicy::class, GroupTemporaryAdminAccessManagerPolicy::class);
+        $context->registerServiceAlias(TemporaryAdminAccessChecker::class, TemporaryAdminAccessService::class);
+        $context->registerServiceAlias(TemporaryAdminAccessManager::class, TemporaryAdminAccessService::class);
+        // Standalone-Navigation konsumiert das zentrale SuiteNavigation-Modul aus
+        // dem Vendor-Bundle; der orgsuite-SuiteMenuCapability-Vertrag wird
+        // ausschließlich über den DI-registrierten CapabilitiesManager gelesen.
+        $context->registerService(StandaloneNavigationListener::class, static function ($c): StandaloneNavigationListener {
+            try {
+                $capabilities = $c->get(CapabilitiesManager::class);
+            } catch (Throwable) {
+                $capabilities = null;
+            }
+            return new StandaloneNavigationListener(
+                $c->get(IUserSession::class),
+                $c->get(IAppManager::class),
+                $c->get(INavigationManager::class),
+                $capabilities,
+                $c->get(IURLGenerator::class),
+                $c->get(IL10N::class),
+            );
+        });
+    }
+
+    public function boot(IBootContext $context): void
+    {
+    }
+}

@@ -1,0 +1,52 @@
+# Manual Acceptance – flzibf
+
+This document records repeatable manual checks and **Bedienungsregression** evidence per release.
+
+## Local Prerequisites
+
+- DDEV and Nextcloud `nextcloud-dev` workspace available and started once.
+- Parent workspace `/home/filzmann/projects/br-nextcloud-apps/` is the active checkout.
+- App repository `/home/filzmann/projects/br-nextcloud-apps/flzibf` is present.
+
+## Fresh Install Smoke
+
+1. `ddev exec occ maintenance:install --admin-user admin --admin-pass admin` (if empty instance)
+2. `ddev exec occ app:enable flzibf`
+3. Open `https://nextcloud-dev.ddev.site/apps/flzibf/` — page must load without runtime exceptions (white page or server error fails the check).
+4. Assert no Nextcloud core or PHP error is shown in the UI.
+
+Expected: green page or app skeleton without persisted user data.
+
+## Navigation Entry Present
+
+- Open Nextcloud top menu (suite navigation), expect a visible entry for the app labeled **flzibf** (order within family 87).
+- Click the entry — must navigate to `https://nextcloud-dev.ddev.site/apps/flzibf/` without 404.
+
+## Accessibility Quick Smokes (no automatic gate yet)
+
+- Keyboard-only navigation to the suite menu, app entry, and focus visible within the app scroll container.
+- Tab order and heading structure must not trap keyboard users.
+
+## Bedienungsregression (Release-Gate)
+
+Verbindliches Prinzip ab 2026-12-04: „Was funktioniert, darf bleiben“. Vor
+jedem Release ist eine nachvollziehbare Auswirkungsanalyse des erlernten
+Bedienablaufs zu dokumentieren; unbegründete Bedienungsregressionen oder
+fehlende verpflichtende Nachweise blockieren die reguläre Freigabe. Details
+stehen im lokalen Skill `work-in-nextcloud-app` (Abschnitt „UI and
+accessibility contract“).
+
+Dokumentierter Referenzstand bei Einführung: kein freigegebener Tag vorhanden; Entwicklungsreferenzstand = IBF-Übernahme aus flzbqplanung (Parent-Workspace, 2026-12-19), Nextcloud 34 (lokale DDEV-Runtime) – als Entwicklungsstand, nicht als freigegeben, kennzeichnen.
+
+| ID | Kernablauf | Geprüfte semantische Merkmale | Ergebnis | Warum/Beleg/Abweichung |
+|---|---|---|---|---|
+| R1 | IBF-Übersicht: Fortbildungen, Termine, Anmeldungen laden und bedienen | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
+| R2 | Fortbildung anlegen/bearbeiten/löschen inkl. Terminblöcken und signiertem Rückkanal | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
+| R3 | Statusänderung einer Anmeldung (Rückkanal an WordPress) | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
+
+## Next Steps Tracking
+
+All manual baseline checks are documented here. Additional manual tests go to `ROADMAP.md` backlog.
+
+---
+*Document responsibility: manual-acceptance.md records only repeatable manual checks and Bedienungsregression evidence per release.*

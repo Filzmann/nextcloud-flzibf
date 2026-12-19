@@ -1,0 +1,41 @@
+# CHANGELOG – flzibf
+
+All notable changes to this app will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/) and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- IBF domain fully migrated from `flzbqplanung` into this app (App-ID `flzibf`): `IbfController`, `IbfWebhookController`, IBF services (`IbfSyncService`, `IbfInitialSyncService`, `IbfOutboundSyncService`), `IbfSyncRepository`, `lib/Sync/*` (`IbfSyncConfig`, `IbfSyncSignature`).
+- Tables `flzibf_fortbildungen`, `flzibf_termine`, `flzibf_anmeldungen`, `flzibf_sync_state` (migrations `Version000001Date202701010001`–`...0004`) plus mirrored temporary admin access table `flzibf_admin_access` (`Version000002Date202701010001`, group `Datenschutzbeauftragte`, max 24 h, ADR 0004).
+- Routes: page `flzibf.page.index`; `/api/ibf-sync/webhook|health` (POST, HMAC-SHA256, Replay-Fenster 300 s); `/api/ibf/*`; `/api/admin/full-access*`.
+- Authorization: `AuthorizationService` with capability `ibf_planning` default-mapped to org roles `deputy_pdl`/`pdl` from the `flz_organization` V1 snapshot (missing snapshot => deny); `IbfPermissionProvider` rules `ibf.planning.manage`, `ibf.admin_access.manage`.
+- Capabilities: `ProductFamilyCapability` and `IbfParticipantCountsCapability` (contract `ibf-participant-counts-v1`, aggregates only, no personal data) — flzbqplanung consumes fail-closed.
+- Privacy: `IbfPersonalDataProvider` (subject types `nextcloud-user`, `ibf-anmeldung`), `NextcloudIbfPrivacySource` (reads only `flzibf_*` tables, no fallbacks), `IbfProcessingMetadataProvider` with catalog `resources/privacy-processing.json` (app_id `flzibf`, processing_id `ibf_registration_sync` incl. retention policy ID retained).
+- UI: `templates/index.php` + partials, `js/ibf.js`, `js/admin-access.js`, `js/main.js`, `css/style.css`; l10n de/en.
+- Contract `ibf-wp-sync-v1` v1.4: canonical copy moved to `flzibf/docs/ibf-wp-sync-v1.md` (NC endpoints `/apps/flzibf/api/ibf-sync/*`, tables `flzibf_*`, AppConfig under `flzibf`).
+- Tests: `php tests/run.php` (incl. `tests/Z4IbfCompletionContractTest.php`, `tests/IbfSyncContractTest.php`), `node tests/run-js.mjs`, `tests/nextcloud-compatibility-smoke.php`, `.github/workflows/tests.yml`.
+
+### Changed
+
+- ProductFamily V1 skeleton completed and wired to real capability/listener registration in `AppInfo/Application.php`.
+
+### Deprecated
+
+- Nothing yet.
+
+### Removed
+
+- Nothing yet (IBF code was removed from `flzbqplanung`, not from this app).
+
+### Fixed
+
+- `IbfSyncRepository` null-safe reads for nullable columns (`updated_at`, `name`, `email`, `status`).
+
+### Security
+
+- Webhook signature verification (HMAC-SHA256 over `{timestamp}.{body}`, headers `X-FLZ-Sync-Timestamp`, `X-FLZ-Sync-Signature: sha256=...`, 300 s replay window); secret stored only under flzibf AppConfig, never read from flzbqplanung.
+- Fail-closed authorization and capability consumption; privacy providers without SQL/reflection/file fallbacks (negative tests).
+
+---
+*Document responsibility: CHANGELOG.md records only released changes per version; internal milestones stay in ROADMAP.md.*

@@ -1,0 +1,241 @@
+{
+    "schema_version": "1.0",
+    "app_id": "flzibf",
+    "processings": [
+        {
+            "processing_id": "ibf_registration_sync",
+            "name": "IBF-Fortbildungsanmeldungen (Sync aus WordPress flz_ibf_anmeldung)",
+            "controller": {
+                "component": "Filzmann IBF",
+                "business_owner": "Personalreferat / BQ-Koordination"
+            },
+            "data_categories": [
+                "Fortbildungs-Stammdaten inkl. Terminblöcke (Titel, Zielgruppe, Ort, Kapazität, Anmeldeschluss, Zusatzfelddefinitionen)",
+                "Anmeldedaten: Name, E-Mail, Zusatzfeldwerte, interne Notiz, Status (angemeldet/bestaetigt/warteliste/abgemeldet/krank)",
+                "Pseudonyme Fremdschlüssel der WordPress-Quelle (WP-Post-ID, WP-Anmeldungs-ID) und Sync-Zeitstempel",
+                "Verarbeitungsprotokoll der Sync-Events (event_id, Event-Typ, Empfangszeit; keine Inhaltsdaten)"
+            ],
+            "data_subjects": [
+                "Angemeldete Personen einer IBF-Fortbildung (Subject-Typ ibf-anmeldung, Kennung E-Mail-Adresse)",
+                "Bearbeitende BQ-Planungsverantwortliche"
+            ],
+            "purposes": [
+                "Durchführung und Verwaltung innerbetrieblicher Fortbildungen inkl. Anmeldungsstatus",
+                "Art. 15 DSGVO: Selbstauskunft über übernommene Anmeldedaten",
+                "Nachweis der quittierten Übernahme (ACK) und Pseudonymisierung in WordPress"
+            ],
+            "access_roles": [
+                "Für die IBF-Planung konfigurierte semantische Organigrammrollen (deputy_pdl/pdl, default)",
+                "Native Nextcloud-Administration nur mit aktiver app-lokaler Freigabe (ADR 0004)"
+            ],
+            "recipients": [
+                {
+                    "category": "WordPress-Instanz (flz_ibf_anmeldung) als Quellsystem",
+                    "allowed_disclosures": [
+                        "Signierte Status- und Lösch-Rückmeldungen sowie ACK; nach ACK keine personenbezogenen Anmeldedaten mehr"
+                    ],
+                    "conditions": [
+                        "HMAC-SHA256-signierte Requests (ibf-wp-sync-v1)",
+                        "Nur pseudonyme Referenzen nach quittierter Übernahme"
+                    ]
+                },
+                {
+                    "category": "Berechtigte BQ-Planungsrollen",
+                    "allowed_disclosures": [
+                        "Fortbildungs- und Anmeldedaten im IBF-Planungstab"
+                    ],
+                    "conditions": [
+                        "Serverseitig geprüfte Planungs-Fähigkeit"
+                    ]
+                }
+            ],
+            "data_sources": [
+                "Signierte Webhooks des WordPress-Plugins flz_ibf_anmeldung (ibf-wp-sync-v1; v1.4-Endpunkte /apps/flzibf/api/ibf-sync/webhook|health)",
+                "Initialer Vollabgleich (sync.initial) bzw. signierter Vollabzug von WordPress",
+                "App-eigene Tabellen flzibf_fortbildungen, flzibf_termine, flzibf_anmeldungen, flzibf_sync_state"
+            ],
+            "legal_basis": {
+                "status": "PRIVACY-DECISION-REQUIRED",
+                "affected_data": "Personenbezogene Anmeldedaten (Name, E-Mail, Zusatzfelder, Notiz)",
+                "planned_processing": "Verwaltung von IBF-Fortbildungsanmeldungen in der Nextcloud",
+                "missing_decision": "Rechtsgrundlage (z. B. Vertrag/Einwilligung/Dienstvereinbarung) für die Übernahme der Anmeldedaten",
+                "reason": "Die Rechtsgrundlage ist fachlich und rechtlich zu entscheiden.",
+                "technical_impact": "Keine freigegebene Rechtsgrundlage wird behauptet.",
+                "privacy_preserving_alternative": "Datenminimierung: WordPress pseudonymisiert nach ACK; Pufferfrist in WP max. 30 Tage.",
+                "responsible_party": "ungeklärt",
+                "blocking": false
+            },
+            "retention": {
+                "policy_id": "ibf_registration_after_training_plus_three_years",
+                "trigger": "Abschluss oder Absage der Fortbildung",
+                "duration_or_deadline": "P3Y nach Veranstaltungsende",
+                "action": "delete",
+                "conditions_or_holds": [
+                    "Gilt für Anmeldungen, Zusatzfeldwerte und Notizen der Fortbildung.",
+                    "In WordPress verbleiben nach ACK nur pseudonyme Referenzen; Pufferfrist für PB-Daten bei NC-Ausfall max. 30 Tage, danach Löschung mit Log.",
+                    "Aktive Sperren (Holds) blockieren die Löschung und werden im Audit protokolliert."
+                ]
+            },
+            "logging": {
+                "audit_requirements": [
+                    "Empfangene Sync-Events (event_id, Typ, Empfangszeit) und Fehlercodes nachvollziehbar protokollieren"
+                ],
+                "personal_data_policy": "Keine Namen, E-Mails oder Notizinhalte in Standardlogs übernehmen; nur Event-Typen, Fehlercodes, Zeitstempel und pseudonyme Fremdschlüssel."
+            },
+            "backup": {
+                "relevance": {
+                    "status": "PRIVACY-DECISION-REQUIRED",
+                    "affected_data": "Persistierte IBF-Fortbildungs- und Anmeldungsdaten (flzibf_*)",
+                    "planned_processing": "Betriebliche Sicherung",
+                    "missing_decision": "Backup-Relevanz und Dauer",
+                    "reason": "Betriebliche Regeln fehlen.",
+                    "technical_impact": "Kein Entfall kann behauptet werden.",
+                    "privacy_preserving_alternative": "Keine separate Sicherung anlegen.",
+                    "responsible_party": "ungeklärt",
+                    "blocking": false
+                },
+                "restore_handling": "Tabellen flzibf_* sind Bestandteil der Plattform-Backups; Löschungen wirken sich auf Backups gemäß Plattform-Retention aus. Nach Restore werden Aufbewahrungsfristen aus den Quell-Zeitstempeln neu bewertet."
+            },
+            "exports_and_reports": {
+                "article_15_relevance": "IbfPersonalDataProvider (Subject-Typ ibf-anmeldung, Kennung E-Mail-Adresse; sowie nextcloud-user für flzibf_admin_access) liefert die eigenen Anmeldungen der betroffenen Person.",
+                "other_outputs": [
+                    "Signierte Status- und Lösch-Rückmeldungen an WordPress (Rückkanal, pseudonyme Referenzen nach ACK)"
+                ],
+                "minimization": "Capability ibf-participant-counts-v1 veröffentlicht ausschließlich Aggregate (Titel => Anzahl); keine personenbezogenen Daten."
+            },
+            "data_subject_rights": {
+                "article_15": "Subjectgebundene Auskunft über IbfPersonalDataProvider (Subject-Typ ibf-anmeldung, Kennung E-Mail-Adresse).",
+                "rectification": "Status-/Notizänderungen über die IBF-Planungsoberfläche, signiert an WordPress zurückgemeldet.",
+                "restriction": "PRIVACY-DECISION-REQUIRED",
+                "erasure_or_anonymization": "Löschung der Anmeldung in NC (anmeldung.deleted) und Pseudonymisierung in WP; Löschung P3Y nach Veranstaltungsende (ibf_registration_after_training_plus_three_years)."
+            },
+            "international_transfers": "WordPress und Nextcloud werden auf Servern des Verantwortlichen betrieben; kein Drittlandtransfer vorgesehen.",
+            "automated_decisions": "Keine automatisierte Entscheidung mit rechtlicher oder vergleichbar erheblicher Wirkung; Last-Write-Wins dient nur der Synchronisation.",
+            "special_safeguards": [
+                "HMAC-SHA256-Signatur mit Replay-Fenster (300 s), serverseitige deny-by-default-Rechteprüfung (ibf_planning)",
+                "Pseudonymisierung nach ACK; Pufferfrist max. 30 Tage in WP",
+                "Capability ibf-participant-counts-v1 übermittelt nur Aggregate an flzbqplanung"
+            ],
+            "systems": [
+                "Nextcloud-App flzibf (Tabellen flzibf_fortbildungen, flzibf_termine, flzibf_anmeldungen, flzibf_sync_state, flzibf_admin_access)",
+                "WordPress-Plugin flz_ibf_anmeldung (Quellsystem, pseudonyme Referenzen nach ACK)"
+            ]
+        },
+        {
+            "processing_id": "temporary_admin_full_access",
+            "name": "Zeitlich begrenzte fachliche Adminfreigabe",
+            "controller": {
+                "component": "Filzmann IBF",
+                "business_owner": "Datenschutzbeauftragte"
+            },
+            "data_categories": [
+                "Nextcloud-UID des Zielkontos (aktives Nextcloud-Administrationskonto) sowie UIDs der freigebenden und widerrufenden Mitglieder von Datenschutzbeauftragte",
+                "Beginn, geplantes Ende, tatsächliches Ende und Status"
+            ],
+            "data_subjects": [
+                "Administrationskonten mit Bezug zu einer app-lokalen Vollzugriffsfreigabe"
+            ],
+            "purposes": [
+                "Durchsetzung einer höchstens 24 Stunden gültigen fachlichen Adminfreigabe",
+                "Sicherheits- und Auditnachweis"
+            ],
+            "access_roles": [
+                "Erteilen und Widerrufen: Mitglied der kanonischen Nextcloud-Gruppe Datenschutzbeauftragte; nativer Adminstatus ist dafür weder erforderlich noch ausreichend",
+                "Ziel: ausschließlich aktives Nextcloud-Administrationskonto",
+                "Betroffene Person für eigene Projektion",
+                "Ausdrücklich berechtigte Prüfrolle"
+            ],
+            "recipients": [
+                {
+                    "category": "Betroffene Person",
+                    "allowed_disclosures": [
+                        "Eigene Rolle und Zeitpunkte ohne Kennungen anderer Beteiligter"
+                    ]
+                },
+                {
+                    "category": "Berechtigte Prüfrolle",
+                    "allowed_disclosures": [
+                        "Erforderliche Freigabenachweise"
+                    ],
+                    "conditions": [
+                        "Serverseitige Fachberechtigungsprüfung"
+                    ]
+                }
+            ],
+            "data_sources": [
+                "Freigabesteuerung in der IBF-Fachoberfläche durch Datenschutzbeauftragte",
+                "App-eigene Tabelle flzibf_admin_access"
+            ],
+            "legal_basis": {
+                "status": "PRIVACY-DECISION-REQUIRED",
+                "affected_data": "Personenbezogene Adminfreigabehistorie",
+                "planned_processing": "Sicherheitsprüfung und Audit",
+                "missing_decision": "Anwendbare Rechtsgrundlage",
+                "reason": "Fachlich und rechtlich zu entscheiden.",
+                "technical_impact": "Keine Rechtsgrundlage wird behauptet.",
+                "privacy_preserving_alternative": "Nur minimale UIDs und Zeitpunkte speichern.",
+                "responsible_party": "ungeklärt",
+                "blocking": false
+            },
+            "retention": {
+                "policy_id": "temporary_admin_access_history_six_months",
+                "trigger": "Tatsächliches Ende der zeitlich begrenzten app-lokalen Adminfreigabe",
+                "duration_or_deadline": "P6M",
+                "action": "delete",
+                "conditions_or_holds": [
+                    "Vollständige Löschung ohne anonymisierten oder statistischen Restbestand.",
+                    "Nur Datenschutzbeauftragte dürfen einen zweck-, scope- und reviewterminbezogenen Hold setzen oder aufheben.",
+                    "Restore reaktiviert keine Freigabe und plant abgelaufene ungesperrte Historie erneut zur Löschung ein.",
+                    "Keine automatische Ausführung vor getestetem app-lokalem Lösch-, Restore-, Sperr-, Audit-, Nebenläufigkeits- und Fehlervertrag."
+                ]
+            },
+            "logging": {
+                "audit_requirements": [
+                    "Beginn, Ende und Widerruf nachvollziehbar halten"
+                ],
+                "personal_data_policy": "Keine vollständigen Requests oder Kennungen unbeteiligter Personen in Standardlogs übernehmen."
+            },
+            "backup": {
+                "relevance": {
+                    "status": "PRIVACY-DECISION-REQUIRED",
+                    "affected_data": "Persistierte Freigabehistorie",
+                    "planned_processing": "Betriebliche Sicherung",
+                    "missing_decision": "Backup-Relevanz und Dauer",
+                    "reason": "Betriebliche Regeln fehlen.",
+                    "technical_impact": "Kein Entfall kann behauptet werden.",
+                    "privacy_preserving_alternative": "Keine separate Sicherung anlegen.",
+                    "responsible_party": "ungeklärt",
+                    "blocking": false
+                },
+                "restore_handling": "Nach Restore wird die Aufbewahrungsfrist aus dem ursprünglichen tatsächlichen Ende der Adminfreigabe neu bewertet. Bereits abgelaufene ungesperrte Historie wird erneut zur Löschung eingeplant; eine fachliche Adminfreigabe wird niemals reaktiviert. Unklarer oder veralteter Restore-/Prüfstatus stoppt weitere DELETE-Läufe."
+            },
+            "exports_and_reports": {
+                "article_15_relevance": "Eigene Rollen und Zeitpunkte werden subjectgebunden ausgegeben.",
+                "other_outputs": [
+                    "Autorisierte administrative Prüfung"
+                ],
+                "minimization": "Kennungen anderer beteiligter Administrationskonten werden neutralisiert."
+            },
+            "data_subject_rights": {
+                "article_15": "Subjectgebundene Projektion der eigenen Beteiligung ist implementiert.",
+                "rectification": "Die Freigabehistorie ist append-only (ADR 0004): Historische Einträge werden weder überschrieben noch gelöscht. Eine Berichtigung erfolgt ausschließlich durch einen neuen, auditierten Eintrag; ein generischer Berichtigungsbefehl existiert nicht.",
+                "restriction": "Eine aktive rechtliche oder datenschutzrechtliche Sperre (Hold) blockiert die Löschung und beschränkt die weitere Nutzung auf den dokumentierten Sperrzweck. Nur die autorisierte Datenschutzrolle der App darf Sperren setzen oder aufheben; die Historie bleibt berechtigten Prüfrollen vorbehalten.",
+                "erasure_or_anonymization": "Vollständige Löschung sechs Monate nach dem tatsächlichen Ende ohne anonymisierten oder statistischen Restbestand; zweckgebundene Holds mit Prüftermin gehen vor. Die automatische Ausführung bleibt bis zum getesteten app-lokalen Vertrag deaktiviert."
+            },
+            "international_transfers": "Der BQ-Planer übermittelt die Freigabehistorie nicht an Drittländer.",
+            "automated_decisions": "Der Server beendet den Vollzugriff spätestens nach 24 Stunden; keine automatisierte Personenentscheidung.",
+            "special_safeguards": [
+                "Nativer Adminstatus und aktive app-lokale Freigabe erforderlich",
+                "Nur Mitglieder von Datenschutzbeauftragte dürfen Historie lesen, Freigaben erteilen oder widerrufen",
+                "Zielkonto und Widerrufsziel müssen aktuelle native Administrationskonten sein",
+                "Ablauf, Rollenverlust, ungültige Eingaben und Lesefehler führen deny by default zu keinem Vollzugriff und keiner Mutation",
+                "Drittpersonen-UIDs werden neutralisiert"
+            ],
+            "systems": [
+                "Nextcloud",
+                "Filzmann IBF",
+                "App-eigene Tabelle flzibf_admin_access"
+            ]
+        }
+    ]
+}

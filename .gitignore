@@ -1,0 +1,64 @@
+# Nextcloud app common ignores
+.DS_Store
+.idea
+.vscode
+vendor/*
+!/vendor/flz-shared/
+!/vendor/flz-shared/**
+/node_modules
+/.phpunit.cache
+coverage/
+*.log
+*.tmp
+.env
+.env.local
+.DDEVIGNORE
+.php-cs-fixer.cache
+stylelintcache
+/tests/_output
+/tests/coverage
+/*.sqlite
+/*.sql
+
+# Build / IDE / tools
+temp/
+reports/
+nbproject/
+nb-configuration.xml
+Thumbs.db
+# Keep gitignored IDE settings out of the repo
+eclipse
+.idea
+.vscode
+*.swp
+*.swo
+*.bak
+*.orig
+*~
+
+# Local test/dev files
+local.*
+config/local.php
+config/instanceid.php
+tests/_data/
+/tests/acceptance/_data
+
+# Composer
+/vendor/
+composer.lock
+composer.phar
+tests/vendor-
+
+# Node
+node_modules/
+npm-debug.log
+build/
+/js/transpiled
+/js/build
+
+# DDEV
+/.ddev/
+
+# Nextcloud app specific
+appinfo/info.xml~
+*.user.ini
