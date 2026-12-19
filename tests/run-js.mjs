@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
@@ -13,6 +14,9 @@ const template = [
     await read('templates/partials/frontend/panel-ibf.php'),
     await read('templates/partials/frontend/admin-access-overlay.php'),
 ].join('\n')
+// Das Admin-Access-Overlay wird als shared UI-Element (flz_shared) serverseitig gerendert;
+// die Overlay-internen Marker werden am gerenderten Partial geprueft.
+const overlayHtml = execFileSync('php', ['-r', 'require $argv[1] . "/vendor/flz-shared/php/vendor/autoload.php"; $l = new class { public function t(string $s): string { return $s; } }; $_["showMissingAdminGrant"] = true; $_["canManageAdminAccess"] = true; ob_start(); require $argv[1] . "/templates/partials/frontend/admin-access-overlay.php"; echo ob_get_clean();', root], { encoding: 'utf8' })
 const css = await read('css/style.css')
 const ibfScript = await read('js/ibf.js')
 const adminAccessScript = await read('js/admin-access.js')
@@ -43,10 +47,11 @@ assert.match(template, /data-ibf-filter="status"/)
 assert.match(template, /data-ibf-teilnehmer-rows/)
 assert.match(template, /name="kategorie"/)
 assert.match(template, /name="farbe"/)
-// Admin-Access-Overlay: gespiegelte flz-ibf-IDs
-assert.match(template, /id="flz-ibf-admin-access-overlay"/)
-assert.match(template, /id="flz-ibf-full-access-form"/)
-assert.match(template, /id="flz-ibf-full-access-history"/)
+// Admin-Access-Overlay: gespiegelte flz-ibf-IDs im gerenderten Partial; Warn-Trigger (aria-controls) in der Vorlage
+assert.match(overlayHtml, /id="flz-ibf-admin-access-overlay"/)
+assert.match(overlayHtml, /class="flz-shared-overlay"/)
+assert.match(overlayHtml, /id="flz-ibf-full-access-form"/)
+assert.match(overlayHtml, /id="flz-ibf-full-access-history"/)
 assert.match(template, /aria-controls="flz-ibf-admin-access-overlay"/)
 assert.doesNotMatch(template, /flz-bq-/, 'keine flz-bq-Overlay-IDs mehr')
 // Routen: page + ibf-sync Webhook/Health + IBF-API + Admin-Access; keine BQ-Routen
