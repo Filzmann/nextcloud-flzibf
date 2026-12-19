@@ -513,6 +513,8 @@ assert.match(ibfScript, /'DELETE'/)
 assert.match(ibfScript, /\/api\/ibf\/fortbildungen\//)
 assert.match(css, /\.bq-ibf-icon-btn\s*\{/)
 assert.match(css, /\.bq-ibf-icon-btn:focus-visible/)
+assert.match(css, /\.bq-ibf-topnav button\[aria-pressed="true"\]/)
+assert.match(css, /\.bq-ibf-topnav button:focus-visible/)
 
 {
     const future = new Date(Date.now() + 86400000).toISOString().slice(0, 10)

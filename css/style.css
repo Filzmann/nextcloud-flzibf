@@ -421,6 +421,17 @@ div.bq-ibf-rte[contenteditable="true"] {
     gap: 0.5em;
 }
 
+/* Aktive Ansicht auch visuell kenntlich (nicht nur aria-pressed) */
+.bq-ibf-topnav button[aria-pressed="true"] {
+    background: var(--color-primary-element, #2271b1);
+    color: #fff;
+}
+
+.bq-ibf-topnav button:focus-visible {
+    outline: 3px solid var(--color-primary, #2271b1);
+    outline-offset: 1px;
+}
+
 #bq-panel-ibf section[data-ibf-view-panel][hidden] {
     display: none;
 }
