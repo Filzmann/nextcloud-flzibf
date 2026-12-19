@@ -5,7 +5,7 @@ Kanonischer Vertrag für den bidirektionalen Sync zwischen dem WordPress-Plugin
 Nextcloud-App `flzibf` (kanonisch für IBF-Planungsdaten inkl. personenbezogener
 Anmeldedaten seit v1.4; davor `flzbqplanung`).
 
-- Vertragsname: `ibf-wp-sync-v1` (Version 1, aktuell v1.4)
+- Vertragsname: `ibf-wp-sync-v1` (Version 1, aktuell v1.5)
 - Kanonische Ablage: dieses Dokument in `flzibf/docs/ibf-wp-sync-v1.md`
   (v1.4: umgezogen von `flzbqplanung/docs/ibf-wp-sync-v1.md`, das nur noch einen
   Verweis enthält)
@@ -304,12 +304,10 @@ Statusmodell (§5), Fehlercodes (§8) und Idempotenz (§9) bleiben unverändert.
 - **AppConfig:** `ibf_sync_*` liegt ab v1.4 unter der App `flzibf`
   (`occ config:app:set flzibf ibf_sync_enabled|ibf_sync_wp_url|ibf_sync_secret ...`).
   Das Secret wird neu gesetzt und nie aus flzbqplanung gelesen/übernommen.
-- **Dual-Send-Übergang:** Während des Cutover sendet das WP-Plugin Events an BEIDE
-  NC-Adressen (alt: flzbqplanung bis zu deren Ausbau, neu: flzibf); NC-seitig ist ab
-  v1.4 nur noch flzibf aktiv und idempotent ( Fremdschlüssel `wp_post_id` /
-  `wp_anmeldung_id`, `sync_state`). Der WP-seitige Cutover (Umschalten auf allein
-  `/apps/flzibf/...`) ist ein eigener Auftrag im WP-Repo `projects/tagore` und wird
-  dort umgesetzt — dieses Dokument ändert sich dadurch nicht erneut.
+- **Cutover-Status v1.5:** Der Dual-Send-Übergang aus v1.4 ist abgeschlossen. Das
+  WP-Plugin sendet ausschließlich an `/apps/flzibf/api/ibf-sync/*`; NC-seitig ist nur
+  noch flzibf aktiv und idempotent (Fremdschlüssel `wp_post_id` / `wp_anmeldung_id`,
+  `sync_state`).
 - **Participant-Counts für flzbqplanung:** Die BQ-App konsumiert Anmeldezahlen ab
   v1.4 fail-closed über den Capability-Vertrag `ibf-participant-counts-v1`
   (Provider: `OCA\Flzibf\Capability\IbfParticipantCountsCapability`, nur Aggregate
