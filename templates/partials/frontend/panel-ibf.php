@@ -34,9 +34,9 @@
                         <td><?php p((string)count($ibfFb['anmeldungen'] ?? [])); ?></td>
                         <td><?php p(!empty($ibfFb['sichtbar']) ? $l->t('Ja') : $l->t('Nein')); ?></td>
                         <td class="bq-ibf-actions-cell">
-                            <button type="button" class="bq-ibf-icon-btn" data-ibf-edit aria-label="<?php p($l->t('Editieren')); ?>" title="<?php p($l->t('Editieren')); ?>"><span class="icon icon-edit" aria-hidden="true"></span></button>
-                            <button type="button" class="bq-ibf-icon-btn" data-ibf-teilnehmer="<?php p((string)($ibfFb['wpPostId'] ?? 0)); ?>" aria-label="<?php p($l->t('Teilnehmerverwaltung')); ?>" title="<?php p($l->t('Teilnehmerverwaltung')); ?>"><span class="icon icon-user" aria-hidden="true"></span></button>
-                            <button type="button" class="bq-ibf-icon-btn bq-ibf-icon-btn-danger" data-ibf-delete aria-label="<?php p($l->t('Löschen')); ?>" title="<?php p($l->t('Löschen')); ?>"><span class="icon icon-delete" aria-hidden="true"></span></button>
+                            <button type="button" class="flz-icon-btn bq-ibf-icon-btn" data-ibf-edit aria-label="<?php p($l->t('Editieren')); ?>" title="<?php p($l->t('Editieren')); ?>"><span class="icon icon-rename" aria-hidden="true"></span></button>
+                            <button type="button" class="flz-icon-btn bq-ibf-icon-btn" data-ibf-teilnehmer="<?php p((string)($ibfFb['wpPostId'] ?? 0)); ?>" aria-label="<?php p($l->t('Teilnehmerverwaltung')); ?>" title="<?php p($l->t('Teilnehmerverwaltung')); ?>"><span class="icon icon-user" aria-hidden="true"></span></button>
+                            <button type="button" class="flz-icon-btn bq-ibf-icon-btn bq-ibf-icon-btn-danger flz-icon-btn--danger" data-ibf-delete aria-label="<?php p($l->t('Löschen')); ?>" title="<?php p($l->t('Löschen')); ?>"><span class="icon icon-delete" aria-hidden="true"></span></button>
                         </td>
                     </tr>
                     <?php endforeach; ?>
