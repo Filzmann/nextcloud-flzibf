@@ -558,6 +558,7 @@
         "Übersicht aller Fortbildungen": "Overview of all trainings",
         "„{title}“ liegt in der Vergangenheit und wird aus den aktiven Ansichten entfernt. Die Anmeldungen bleiben als Archiv in Nextcloud (und in der Gesamtübersicht) erhalten. In WordPress wird der Post samt Anmeldungen gelöscht.": "“{title}” is in the past and will be removed from the active views. Registrations remain as an archive in Nextcloud (and in the overall list). In WordPress the post including registrations is deleted.",
         "„{title}“ und ALLE Anmeldungen (personenbezogene Daten) werden endgültig gelöscht — in Nextcloud und via signiertem Rückkanal in WordPress (dort Post + Anmeldungen, DSGVO-Löschung).": "“{title}” and ALL registrations (personal data) will be permanently deleted — in Nextcloud and via signed return channel in WordPress (there post + registrations, GDPR deletion).",
-        "Run-Level-Zuordnungen (gesamter Durchlauf) sind nur für interne PFKs möglich. Externe Dozentinnen werden pro Modul zugeordnet.": "Run-level assignments (entire course) are only possible for internal PFKs. External lecturers are assigned per module."
+        "Run-Level-Zuordnungen (gesamter Durchlauf) sind nur für interne PFKs möglich. Externe Dozentinnen werden pro Modul zugeordnet.": "Run-level assignments (entire course) are only possible for internal PFKs. External lecturers are assigned per module.",
+        "Speichern und neu": "Save and new"
     }
 }

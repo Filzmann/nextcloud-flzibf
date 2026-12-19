@@ -354,6 +354,7 @@ const initIbf = () => {
         event.preventDefault()
         syncRte()
         const fd = new FormData(form)
+        const saveNew = !!(event.submitter && event.submitter.hasAttribute('data-ibf-save-new')) || fd.get('save_new') === '1'
         const termine = []
         const datums = fd.getAll('termin_datum[]')
         const beginns = fd.getAll('termin_beginn[]')
@@ -387,7 +388,15 @@ const initIbf = () => {
             if (formStatus) formStatus.textContent = syncOk
                 ? translate('flzibf', 'Fortbildung gespeichert und an WordPress gemeldet.')
                 : translate('flzibf', 'Fortbildung gespeichert, WordPress meldete: {code}.', { code: data.sync?.code || 'unbekannt' })
-            say(translate('flzibf', 'Seite neu laden für aktualisierte Daten.'))
+            if (saveNew) {
+                // "Speichern und neu": Formular bleibt offen und wird zurueckgesetzt.
+                resetForm()
+                showView('form')
+                form.querySelector('[name="title"]')?.focus()
+            } else {
+                // "Speichern": zurueck zur Uebersicht, Seite neu laden (frische Daten).
+                window.location?.reload?.()
+            }
         }).catch(err => {
             if (formStatus) formStatus.textContent = translate('flzibf', 'Fortbildung konnte nicht gespeichert werden ({error}).', { error: err.message })
         })

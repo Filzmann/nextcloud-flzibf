@@ -91,6 +91,7 @@
                     </fieldset>
                     <p class="bq-ibf-field-full bq-ibf-actions">
                         <button type="submit" class="button primary"><?php p($l->t('Fortbildung speichern')); ?></button>
+                        <button type="submit" name="save_new" value="1" data-ibf-save-new><?php p($l->t('Speichern und neu')); ?></button>
                         <button type="button" data-ibf-form-reset><?php p($l->t('Zurücksetzen')); ?></button>
                         <span id="bq-ibf-form-status" role="status" aria-live="polite"></span>
                     </p>

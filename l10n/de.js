@@ -257,6 +257,7 @@ OC.L10N.register("flzbqplanung", {
     "Fortbildung konnte nicht gespeichert werden ({error}).": "Fortbildung konnte nicht gespeichert werden ({error}).",
     "Fortbildung löschen": "Fortbildung löschen",
     "Fortbildung speichern": "Fortbildung speichern",
+    "Speichern und neu": "Speichern und neu",
     "Fortbildung und alle Anmeldungen wurden endgültig gelöscht.": "Fortbildung und alle Anmeldungen wurden endgültig gelöscht.",
     "Fortbildung wird archiviert (Anmeldungen bleiben als Archiv erhalten).": "Fortbildung wird archiviert (Anmeldungen bleiben als Archiv erhalten).",
     "Fortbildung wird gespeichert …": "Fortbildung wird gespeichert …",

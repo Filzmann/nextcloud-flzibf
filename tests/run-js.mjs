@@ -247,15 +247,16 @@ const buildIbfFixture = () => {
     const termineBox = miniEl('div', { 'data-ibf-termine': '' })
     const addBtn = miniEl('button', { type: 'button', 'data-ibf-termin-add': '' })
     const resetBtn = miniEl('button', { type: 'button', 'data-ibf-form-reset': '' })
+    const saveNewBtn = miniEl('button', { type: 'submit', name: 'save_new', value: '1', 'data-ibf-save-new': '' })
     const ort = miniEl('input', { type: 'text', name: 'ort' })
     const zielgruppe = miniEl('input', { type: 'text', name: 'zielgruppe' })
     const kap = miniEl('input', { type: 'number', name: 'kapazitaet', value: '0' })
     const schluss = miniEl('input', { type: 'date', name: 'anmeldeschluss' })
     const sichtbar = miniEl('input', { type: 'checkbox', name: 'sichtbar', value: '1' })
-    const form = miniEl('form', { id: 'bq-ibf-fortbildung-form', 'data-ibf-fortbildung-form': '', 'data-endpoint': '/api/ibf/fortbildungen', 'data-method': 'POST' }, [title, toolbar, rte, rteHidden, ort, zielgruppe, kap, schluss, sichtbar, termineBox, addBtn, resetBtn])
+    const form = miniEl('form', { id: 'bq-ibf-fortbildung-form', 'data-ibf-fortbildung-form': '', 'data-endpoint': '/api/ibf/fortbildungen', 'data-method': 'POST' }, [title, toolbar, rte, rteHidden, ort, zielgruppe, kap, schluss, sichtbar, termineBox, addBtn, resetBtn, saveNewBtn])
     const app = miniEl('div', { id: 'flzibf-app' }, [feedback, form, formStatus, pullStatus])
     doc.root.appendChild(app)
-    return { doc, app, form, formStatus, termineBox, addBtn, rte, rteHidden, tbBold, tbItalic, tbList, tbLink, title }
+    return { doc, app, form, formStatus, termineBox, addBtn, rte, rteHidden, tbBold, tbItalic, tbList, tbLink, title, saveNewBtn }
 }
 const loadIbf = (doc, fetchCalls, oc, fetchImpl) => {
     const respond = fetchImpl || (async () => ({ ok: true, status: 200, json: async () => ({ ok: true, sync: { ok: true } }) }))
@@ -349,6 +350,8 @@ assert.match(css, /@media \(max-width: 700px\)[\s\S]*\.bq-ibf-termin-row\s*\{[^}
     fx.termineBox.querySelector('[name="termin_datum[]"]').value = '2027-04-10'
     fx.termineBox.querySelector('[name="termin_beginn[]"]').value = '09:00'
     fx.termineBox.querySelector('[name="termin_ende[]"]').value = '12:00'
+    let reloaded = 0
+    globalThis.location = { reload: () => { reloaded++ } }
     fx.form.dispatch('submit')
     await new Promise(r => setTimeout(r, 20))
     const post = fetchCalls.find(c => String(c.url).includes('/api/ibf/fortbildungen'))
@@ -358,6 +361,16 @@ assert.match(css, /@media \(max-width: 700px\)[\s\S]*\.bq-ibf-termin-row\s*\{[^}
     assert.equal(body.title, 'RTE-Test')
     assert.deepEqual(body.termine, [{ datum: '2027-04-10', beginn: '09:00', ende: '12:00' }], 'Terminblöcke im Payload')
     assert.match(fx.formStatus.textContent, /gespeichert/, 'sichtbares Erfolgs-Feedback')
+    assert.equal(reloaded, 1, 'normaler Save lädt die Seite neu (zurück zur Übersicht mit frischen Daten)')
+
+    // "Speichern und neu": kein Reload, Formular wird zurückgesetzt und bleibt offen.
+    fx.title.value = 'Zweite FoBi'
+    fx.form.dispatch('submit', { submitter: fx.saveNewBtn })
+    await new Promise(r => setTimeout(r, 20))
+    assert.equal(reloaded, 1, 'Speichern-und-neu lädt NICHT neu')
+    assert.equal(fx.title.value, '', 'Formular wurde zurückgesetzt (Titel leer)')
+    assert.equal(fx.form.dataset.method, 'POST', 'Formular bleibt auf Create-Modus')
+    delete globalThis.location
 }
 console.log('IBF behavior contracts (terminblöcke + RTE) passed')
 
@@ -374,6 +387,9 @@ console.log('IBF behavior contracts (terminblöcke + RTE) passed')
 assert.match(template, /data-ibf-view="overview"[^>]*aria-pressed="true"/)
 assert.match(template, /data-ibf-view="anmeldungen"/)
 assert.match(template, /data-ibf-view="form" data-ibf-new/, 'Button Neue Fortbildung')
+assert.match(template, /<button type="submit" name="save_new" value="1" data-ibf-save-new>/, 'Button Speichern und neu (submit)')
+assert.match(ibfScript, /data-ibf-save-new/, 'JS wertet Speichern-und-neu-Button aus')
+assert.match(ibfScript, /window\.location\?\.reload\?\.\(\)/, 'normaler Save lädt Seite neu (zurück zur Übersicht)')
 assert.match(template, /data-ibf-teilnehmer="/)
 assert.match(template, /data-ibf-edit/, 'Editieren-Button in Übersicht')
 assert.match(template, /data-anmeldungen="/, 'Zeile trägt Anmeldungs-JSON')
