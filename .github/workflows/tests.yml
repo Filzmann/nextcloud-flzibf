@@ -39,6 +39,12 @@ jobs:
           repository: Filzmann/nextcloud-flzrecruitment
           ref: main
           path: flzrecruitment
+      - name: Berechtigungsmatrix für BR-Rollenvertrag-Tests auschecken
+        uses: actions/checkout@v7
+        with:
+          repository: Filzmann/nextcloud-flz-permission-matrix
+          ref: main
+          path: flz_permission_matrix
       - name: PHP einrichten
         uses: shivammathur/setup-php@v2
         with:

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import vm from 'node:vm'
 
 // flzibf JS-/Template-Vertragssuite: statische Kontrakte (Template/Partials/CSS/JS/Routen/l10n)
 // + Verhaltens-Tests von js/ibf.js gegen einen Mini-DOM (Harness aus der BQ-Suite uebernommen).
@@ -22,6 +23,7 @@ const css = await read('css/style.css')
 const ibfScript = await read('js/ibf.js')
 const adminAccessScript = await read('js/admin-access.js')
 const adminDemoScript = await read('js/admin-demo.js')
+const colorSwatchesScript = await read('js/color-swatches.js')
 const overlayScript = await read('js/shared/overlay.js')
 const mainScript = await read('js/main.js')
 const routes = await read('appinfo/routes.php')
@@ -113,8 +115,8 @@ console.log('flzibf static template/css/js/routes/l10n contracts passed')
 /* ---------- B: main.js + admin-access.js Smoke ---------- */
 {
     // main.js: guarded global flzBqFormatDateDe (tt.mm.jjjj)
-    const runMain = new Function(mainScript)
-    runMain()
+    // vm mit absolutem Dateinamen, damit c8 die Coverage js/main.js zuordnet.
+    vm.runInThisContext(mainScript, { filename: path.join(root, 'js/main.js') })
     assert.equal(globalThis.flzBqFormatDateDe('2027-04-10'), '10.04.2027')
     assert.equal(globalThis.flzBqFormatDateDe('2027-04-10T09:30:00+02:00'), '10.04.2027 09:30')
     assert.equal(globalThis.flzBqFormatDateDe('kaputt'), 'kaputt')
@@ -124,7 +126,7 @@ console.log('flzibf static template/css/js/routes/l10n contracts passed')
     globalThis.window = globalThis
     globalThis.OCA = { Flzibf: { Shared: { ui: { AdminAccessOverlay: fakeOverlay } } } }
     globalThis.OC = { requestToken: 'tok', generateUrl: v => '/nextcloud' + v }
-    new Function(adminAccessScript)()
+    vm.runInThisContext(adminAccessScript, { filename: path.join(root, 'js/admin-access.js') })
     assert.equal(calls.length, 1, 'AdminAccessOverlay instanziiert')
     assert.equal(calls[0].overlayId, 'flz-ibf-admin-access-overlay')
     assert.equal(calls[0].formId, 'flz-ibf-full-access-form')
@@ -302,7 +304,9 @@ const loadIbf = (doc, fetchCalls, oc, fetchImpl) => {
         getAll(k) { return (this.map.get(k) || []).filter(x => x !== null) }
     }
     const t = (_app, text, params) => Object.entries(params || {}).reduce((s, [k, v]) => s.split('{' + k + '}').join(String(v)), text)
-    const run = new Function('document', 't', 'OC', 'fetch', 'FormData', ibfScript)
+    // vm.compileFunction mit absolutem Dateinamen: Parameter bleiben erhalten,
+    // c8 ordnet die Coverage js/ibf.js zu (new Function wuerde als namenlos zaehlen).
+    const run = vm.compileFunction(ibfScript, ['document', 't', 'OC', 'fetch', 'FormData'], { filename: path.join(root, 'js/ibf.js') })
     run(doc, t, oc, fetchStub, FormDataStub)
 }
 
@@ -693,6 +697,123 @@ assert.match(css, /\.bq-ibf-anmeldung-archived/)
     assert.match(archivedRow.textContent, /Archiv/, 'sichtbares Archiv-Badge im Text')
     assert.equal(ovCount.textContent, '1 Fortbildungen', 'Zähler nach Archiv aktualisiert (nur 42500)')
     assert.equal(ovEmpty.hidden, true, 'Leer-Zustand bleibt versteckt solange Zeilen existieren')
+}
+/* ---------- C: admin-demo.js + color-swatches.js Laufzeit-Smoke ---------- */
+// Beide App-Skripte werden per vm mit absolutem Dateinamen ausgefuehrt, damit
+// c8 die Coverage js/admin-demo.js bzw. js/color-swatches.js zuordnet.
+{
+    const tick = () => new Promise(resolve => setTimeout(resolve, 0))
+    const node = (extra = {}) => ({
+        textContent: '', className: '', checked: false, disabled: false, hidden: true,
+        dataset: {}, handlers: {},
+        addEventListener(type, fn) { this.handlers[type] = fn },
+        ...extra,
+    })
+    const section = node({ dataset: { installUrl: '/apps/flzibf/api/admin/demo-pack/install', cleanupUrl: '/apps/flzibf/api/admin/demo-pack/cleanup' } })
+    const statusEl = node()
+    const noticeEl = node()
+    const confirmInstall = node()
+    const btnInstall = node({ disabled: true })
+    const confirmCleanup = node()
+    const btnCleanup = node({ disabled: true })
+    const nodes = {
+        'flzibf-admin-demo': section,
+        'flzibf-demo-status': statusEl,
+        'flzibf-demo-notice': noticeEl,
+        'flzibf-demo-confirm': confirmInstall,
+        'flzibf-demo-install': btnInstall,
+        'flzibf-demo-cleanup-confirm': confirmCleanup,
+        'flzibf-demo-cleanup': btnCleanup,
+    }
+    const calls = []
+    const fetchStub = async (url, opts = {}) => {
+        calls.push({ url, opts })
+        return { ok: true, status: 200, json: async () => ({ result: { created: 3 } }) }
+    }
+    const demoCtx = {
+        document: { getElementById: id => nodes[id] ?? null },
+        window: { OC: { requestToken: 'synthetic-token', generateUrl: p => '/nextcloud' + p } },
+        fetch: fetchStub,
+        t: (_app, text) => text,
+        console, JSON,
+    }
+    vm.runInNewContext(adminDemoScript, demoCtx, { filename: path.join(root, 'js/admin-demo.js') })
+
+    // Ohne Bestaetigung: Klick sendet keinen Request
+    btnInstall.handlers.click()
+    await tick(); await tick(); await tick()
+    assert.equal(calls.length, 0, 'Ohne bestätigte Checkbox darf kein Demo-Request auslöserlich sein.')
+    assert.equal(btnInstall.disabled, true, 'Install-Button bleibt deaktiviert ohne Bestätigung.')
+
+    // Bestätigen -> Button aktiv; Klick sendet POST mit confirmed:true + requesttoken
+    confirmInstall.checked = true
+    confirmInstall.handlers.change()
+    assert.equal(btnInstall.disabled, false, 'Nach Bestätigung muss der Install-Button aktiv sein.')
+    await btnInstall.handlers.click()
+    await tick(); await tick(); await tick()
+    const installCall = calls.find(c => c.url.endsWith('/api/admin/demo-pack/install'))
+    assert.ok(installCall, 'Install-Request fehlt.')
+    assert.equal(installCall.opts.method, 'POST')
+    assert.equal(JSON.parse(installCall.opts.body).confirmed, true, 'Request muss confirmed:true senden.')
+    assert.equal(installCall.opts.headers.requesttoken, 'synthetic-token', 'CSRF-Token fehlt am Request.')
+    assert.equal(confirmInstall.checked, false, 'Checkbox wird nach Erfolg zurückgesetzt.')
+    assert.match(statusEl.textContent, /aktiv/, 'Status meldet nach Install "aktiv".')
+
+    // Cleanup analog
+    confirmCleanup.checked = true
+    confirmCleanup.handlers.change()
+    assert.equal(btnCleanup.disabled, false)
+    await btnCleanup.handlers.click()
+    await tick(); await tick(); await tick()
+    assert.ok(calls.some(c => c.url.endsWith('/api/admin/demo-pack/cleanup')), 'Cleanup-Request fehlt.')
+    assert.match(statusEl.textContent, /nicht aktiv/, 'Status meldet nach Cleanup "nicht aktiv".')
+
+    // Fehlerpfad: HTTP-Fehler landet als Meldung in der Notice
+    demoCtx.fetch = async () => ({ ok: false, status: 403, json: async () => ({ error: 'Keine Berechtigung.' }) })
+    confirmInstall.checked = true
+    confirmInstall.handlers.change()
+    await btnInstall.handlers.click()
+    await tick(); await tick(); await tick()
+    assert.match(noticeEl.textContent, /Keine Berechtigung/, 'Server-Fehlermeldung muss in der Notice landen.')
+    console.log('flzibf admin-demo.js smoke passed')
+}
+{
+    // color-swatches.js: Preset-Palette rendern, Klick setzt Hex-Wert + feuert input/change
+    class FakeEvent { constructor(type) { this.type = type } }
+    const el = (tag) => ({
+        tagName: String(tag).toUpperCase(), children: [], dataset: {}, style: {},
+        className: '', type: '', title: '', listeners: {},
+        classList: { toggle() {} },
+        setAttribute(k, v) { (this.attributes ??= {})[k] = String(v) },
+        getAttribute(k) { return (this.attributes ??= {})[k] ?? null },
+        addEventListener(t, fn) { this.listeners[t] = fn },
+        append(c) { this.children.push(c) },
+        querySelectorAll(sel) { return sel === '.bq-color-swatch' ? this.children : [] },
+    })
+    const input = el('input')
+    input.value = '#0082c9'
+    input.parentNode = { insertBefore: (wrap) => { input.inserted = wrap } }
+    input.dispatchEvent = (ev) => { (input.fired ??= []).push(ev.type); return true }
+    const swatchCtx = {
+        document: { createElement: (tag) => el(tag) },
+        Event: FakeEvent,
+        t: (_app, text, params) => Object.entries(params || {}).reduce((s, [k, v]) => s.split('{' + k + '}').join(String(v)), text),
+        console, JSON, Object,
+    }
+    vm.runInNewContext(colorSwatchesScript, swatchCtx, { filename: path.join(root, 'js/color-swatches.js') })
+    const api = swatchCtx.OCA.Flzibf.ColorSwatches
+    assert.ok(api, 'OCA.Flzibf.ColorSwatches muss registriert sein.')
+    assert.equal(api.PRESETS.length, 8, 'acht Preset-Farben.')
+    const wrap = api.attach(input)
+    assert.ok(wrap, 'attach() liefert die Swatch-Leiste.')
+    assert.equal(wrap.children.length, 8, 'acht Swatch-Buttons gerendert.')
+    assert.equal(input.dataset.colorSwatches, '1', 'dataset-Guard gegen Doppel-Render.')
+    assert.equal(api.attach(input), wrap, 'attach() ist idempotent.')
+    wrap.children[3].listeners.click()
+    assert.equal(input.value, '#e8862e', 'Klick auf Swatch setzt den Hex-Wert im Input.')
+    assert.deepEqual(input.fired, ['input', 'change'], 'Klick feuert input+change am Input.')
+    assert.equal(wrap.children[3].attributes['aria-pressed'], 'true', 'aktiver Swatch ist aria-pressed.')
+    console.log('flzibf color-swatches.js smoke passed')
 }
 console.log('IBF delete instant-DOM-update contracts passed')
 console.log('flzibf IBF tab/behavior/view/delete contracts passed')
