@@ -4,6 +4,8 @@ All notable changes to this app will be documented in this file. The format is b
 
 ## [Unreleased]
 
+- FR-02 Teil 4 (2026-12-20): Öffentlicher V1-Handshake vollständig — neue `lib/PublicApi/V1/Contract.php` (APP_ID/VERSION `1.0`/`supports()`), `ProductFamilyCapability` deklariert additiv `version = Contract::VERSION`; bestehende Vertragskonstanten (`CONTRACT_VERSION`) an `Contract::VERSION` gekoppelt. Test: `tests/Contract/ProductFamilyCapabilityV1ContractTest.php` (Handshake, Version im Payload, exakte V1-Schlüsselmenge); PHP-Suite grün.
+
 ### Added
 
 - IBF domain fully migrated from `flzbqplanung` into this app (App-ID `flzibf`): `IbfController`, `IbfWebhookController`, IBF services (`IbfSyncService`, `IbfInitialSyncService`, `IbfOutboundSyncService`), `IbfSyncRepository`, `lib/Sync/*` (`IbfSyncConfig`, `IbfSyncSignature`).
