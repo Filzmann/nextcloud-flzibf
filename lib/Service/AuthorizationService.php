@@ -40,12 +40,16 @@ final class AuthorizationService {
 
     public function isAdmin(): bool {
         try {
-            $uid = $this->actorUid();
-            return $this->groups->isAdmin($uid)
-                && ($this->temporaryAdminAccess?->hasActiveGrant($uid) ?? false);
+            return $this->isAdminFor($this->actorUid());
         } catch (AccessDeniedException) {
             return false;
         }
+    }
+
+    private function isAdminFor(string $uid): bool
+    {
+        return $uid !== '' && $this->groups->isAdmin($uid)
+            && ($this->temporaryAdminAccess?->hasActiveGrant($uid) ?? false);
     }
 
     public function can(string $capability): bool {
@@ -60,7 +64,16 @@ final class AuthorizationService {
         } catch (AccessDeniedException) {
             return false;
         }
-        if ($this->groups->isAdmin($uid) && ($this->temporaryAdminAccess?->hasActiveGrant($uid) ?? false)) {
+        return $this->canPlanFor($uid);
+    }
+
+    public function canPlanFor(string $uid): bool
+    {
+        if ($uid === '')
+        {
+            return false;
+        }
+        if ($this->isAdminFor($uid)) {
             return true;
         }
         if ($this->organizationRoles === null) {
@@ -68,7 +81,7 @@ final class AuthorizationService {
         }
         $roles = RoleSettingsService::decodeRoles($this->config->getValueString(
             Application::APP_ID,
-            RoleSettingsService::CONFIG_KEYS[$capability],
+            RoleSettingsService::CONFIG_KEYS[self::IBF_PLANNING],
             RoleSettingsService::defaultStoredRoles(),
         ));
         foreach ($roles as $roleKey) {

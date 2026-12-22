@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace OCA\Flzibf\AppInfo;
 
+use OCA\Flzibf\Listener\SuiteViewListener;
+use OCA\OrgSuite\PublicApi\V1\RegisterSuiteViewProvidersEvent;
 use OCA\Flzibf\Capability\IbfParticipantCountsCapability;
 use OCA\Flzibf\Capability\ProductFamilyCapability;
 use OCA\Flzibf\Contract\OrganizationSnapshotSource;
@@ -56,6 +58,7 @@ final class Application extends App implements IBootstrap
 
     public function register(IRegistrationContext $context): void
     {
+        $context->registerEventListener(RegisterSuiteViewProvidersEvent::class, SuiteViewListener::class);
         $context->registerCapability(ProductFamilyCapability::class);
         $context->registerCapability(IbfParticipantCountsCapability::class);
         $context->registerEventListener(LoadAdditionalEntriesEvent::class, StandaloneNavigationListener::class);

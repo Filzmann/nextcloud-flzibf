@@ -160,8 +160,17 @@
                     "conditions": [
                         "Serverseitige Fachberechtigungsprüfung"
                     ]
-                }
-            ],
+                },
+                        {
+                            "category": "OrgSuite für Navigation und berechtigte Kontovorschau",
+                            "allowed_disclosures": [
+                                "Nur Sichtbarkeit, Prüfumfang und statische Bezeichnungen sichtbarer Bereiche und Bedienelemente"
+                            ],
+                            "conditions": [
+                                "OrgSuite prüft den Zugriff gemäß orgsuite/suite_access_preview. Die App prüft für das Zielkonto: IBF-Planungsrecht und Berechtigung zur Freigabeverwaltung."
+                            ]
+                        }
+                    ],
             "data_sources": [
                 "Freigabesteuerung in der IBF-Fachoberfläche durch Datenschutzbeauftragte",
                 "App-eigene Tabelle flzibf_admin_access"
@@ -229,7 +238,8 @@
                 "Nur Mitglieder von Datenschutzbeauftragte dürfen Historie lesen, Freigaben erteilen oder widerrufen",
                 "Zielkonto und Widerrufsziel müssen aktuelle native Administrationskonten sein",
                 "Ablauf, Rollenverlust, ungültige Eingaben und Lesefehler führen deny by default zu keinem Vollzugriff und keiner Mutation",
-                "Drittpersonen-UIDs werden neutralisiert"
+                "Drittpersonen-UIDs werden neutralisiert",
+                "Die Sichtprüfung für orgsuite/suite_access_preview verarbeitet die Zielkennung nur während der Anfrage. Sie gibt keine Fachdaten aus, wechselt keine Sitzung und führt keine Fachaktion aus."
             ],
             "systems": [
                 "Nextcloud",
