@@ -15,7 +15,7 @@ aggregates only, via the capability contract `ibf-participant-counts-v1` (fail-c
 consumer). It also mirrors the temporary admin full access feature
 (table `flzibf_admin_access`, group `Datenschutzbeauftragte`, max 24 h, ADR 0004).
 
-This repository is part of the Parent workspace `/home/filzmann/projects/br-nextcloud-apps`.
+This repository is part of the Parent workspace `br-nextcloud-apps`.
 
 ## Dokumentation
 
