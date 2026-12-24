@@ -35,10 +35,10 @@ namespace Flzibf\Tests {
                 [$pack, $users, $groups, $repo] = self::fixture();
                 $result = $pack->install();
                 assertSame(1, $result['accounts']['createdUsers'], 'genau ein Demokonto neu angelegt');
-                assertSame(1, $result['accounts']['createdGroups'], 'genau eine Demo-Gruppe neu angelegt');
+                assertSame(0, $result['accounts']['createdGroups'], 'Gruppen werden nicht mehr automatisch angelegt');
+                assertSame(['Stab-HR'], $result['accounts']['proposedGroups'] ?? [], 'Die reale Rollengruppe Stab-HR muss als Neuanlage-Vorschlag gemeldet werden');
                 assertTrue($users->userExists('flz-demo-ibf-anmeldung'), 'Demokonto flz-demo-ibf-anmeldung fehlt');
-                assertTrue(isset($groups->groups['flz-demo-ibf']), 'Demo-Gruppe flz-demo-ibf fehlt');
-                assertTrue($groups->isInGroup('flz-demo-ibf-anmeldung', 'flz-demo-ibf'), 'Demokonto muss in der Demo-Gruppe sein');
+                assertTrue(!isset($groups->groups['Stab-HR']), 'Die Gruppe darf nicht automatisch angelegt werden');
                 assertSame(2, $result['fortbildungen'], 'zwei synthetische Demo-Fortbildungen');
                 assertSame(3, $result['termine'], 'drei synthetische Demo-Termine');
                 assertSame(3, $result['anmeldungen'], 'drei synthetische Demo-Anmeldungen');
@@ -70,10 +70,10 @@ namespace Flzibf\Tests {
                 assertSame(3, $result['deletedAnmeldungen']);
                 assertSame(3, $result['deletedTermine']);
                 assertSame(1, $result['deletedUsers'], 'Demokonto wird über Suite-Registry-Cleanup entfernt');
-                assertSame(1, $result['deletedGroups'], 'leere Demo-Gruppe wird entfernt');
+                assertSame(0, $result['deletedGroups'], 'nie angelegte Gruppen werden nicht gelöscht');
                 assertTrue(!$pack->isActive(), 'cleanup() deaktiviert den app-eigenen Status');
                 assertTrue(!$users->userExists('flz-demo-ibf-anmeldung'), 'Demokonto ist gelöscht');
-                assertTrue(!isset($groups->groups['flz-demo-ibf']) || $groups->groups['flz-demo-ibf']->deleted, 'Demo-Gruppe ist gelöscht');
+                assertTrue(!isset($groups->groups['Stab-HR']), 'Die reale Rollengruppe darf nicht existieren (nie automatisch angelegt)');
                 $demo = array_filter($repo->fortbildungen(true), static fn(array $fb): bool => ($fb['kategorie'] ?? '') === IbfDemoDataService::DEMO_MARKER);
                 assertSame(0, count($demo), 'keine Demo-Fortbildungen mehr vorhanden');
                 assertSame(0, count($repo->anmeldungen()), 'keine Demo-Anmeldungen mehr vorhanden');

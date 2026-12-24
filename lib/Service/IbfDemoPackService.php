@@ -22,7 +22,8 @@ use OCP\IAppConfig;
 final class IbfDemoPackService implements DemoContentPackInterface {
     public const PACK_ID = 'flzibf-demo';
     public const DEMO_UID = 'flz-demo-ibf-anmeldung';
-    public const DEMO_GROUP = 'flz-demo-ibf';
+    // Reale Rollengruppe statt Demo-Gruppe, damit sie produktiv weiterverwendet wird.
+    public const DEMO_GROUP = 'Stab-HR';
     private const ACTIVE_KEY = 'demo_content_active';
 
     public function __construct(
