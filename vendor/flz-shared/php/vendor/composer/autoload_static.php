@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitFlzibfFlzShared43907c81877608f7
+class ComposerStaticInitFlzibfFlzShared61feac312fa162b3
 {
     public static $prefixLengthsPsr4 = array (
         'O' => 
@@ -31,11 +31,24 @@ class ComposerStaticInitFlzibfFlzShared43907c81877608f7
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessManagerPolicy' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessManagerPolicy.php',
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessRepositoryInterface' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessRepositoryInterface.php',
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessService' => __DIR__ . '/../..' . '/src/AdminAccess/TemporaryAdminAccessService.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Capacity\\V1\\CapacityQueryClient' => __DIR__ . '/../..' . '/src/Capacity/V1/CapacityQueryClient.php',
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Controller\\ApiResponder' => __DIR__ . '/../..' . '/src/Controller/ApiResponder.php',
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\DemoContent\\DemoContentPackInterface' => __DIR__ . '/../..' . '/src/DemoContent/DemoContentPackInterface.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Dpa\\V1\\DpaDMarkClient' => __DIR__ . '/../..' . '/src/Dpa/V1/DpaDMarkClient.php',
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Event\\DemoContentStateChangedEvent' => __DIR__ . '/../..' . '/src/Event/DemoContentStateChangedEvent.php',
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Html\\AllowlistHtmlSanitizer' => __DIR__ . '/../..' . '/src/Html/AllowlistHtmlSanitizer.php',
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Model\\ModelApiTrait' => __DIR__ . '/../..' . '/src/Model/ModelApiTrait.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Organization\\V1\\OrganizationDefinitionSnapshot' => __DIR__ . '/../..' . '/src/Organization/V1/OrganizationDefinitionSnapshot.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Organization\\V1\\OrganizationSnapshotClient' => __DIR__ . '/../..' . '/src/Organization/V1/OrganizationSnapshotClient.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Organization\\V1\\TeamGroupCodec' => __DIR__ . '/../..' . '/src/Organization/V1/TeamGroupCodec.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Permission\\V1\\Contract' => __DIR__ . '/../..' . '/src/Permission/V1/Contract.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Permission\\V1\\GroupPermissionLine' => __DIR__ . '/../..' . '/src/Permission/V1/GroupPermissionLine.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Permission\\V1\\GroupPermissionModel' => __DIR__ . '/../..' . '/src/Permission/V1/GroupPermissionModel.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Permission\\V1\\GroupPermissionModelProvider' => __DIR__ . '/../..' . '/src/Permission/V1/GroupPermissionModelProvider.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Permission\\V1\\PermissionOperation' => __DIR__ . '/../..' . '/src/Permission/V1/PermissionOperation.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Permission\\V1\\PermissionScope' => __DIR__ . '/../..' . '/src/Permission/V1/PermissionScope.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Permission\\V1\\RegisterGroupPermissionModelsEvent' => __DIR__ . '/../..' . '/src/Permission/V1/RegisterGroupPermissionModelsEvent.php',
+        'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Permission\\V1\\StoredRoleList' => __DIR__ . '/../..' . '/src/Permission/V1/StoredRoleList.php',
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Service\\AppLogger' => __DIR__ . '/../..' . '/src/Service/AppLogger.php',
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Service\\BrRoleGroupDetector' => __DIR__ . '/../..' . '/src/Service/BrRoleGroupDetector.php',
         'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\Service\\DemoAccountProvisioningService' => __DIR__ . '/../..' . '/src/Service/DemoAccountProvisioningService.php',
@@ -48,9 +61,9 @@ class ComposerStaticInitFlzibfFlzShared43907c81877608f7
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitFlzibfFlzShared43907c81877608f7::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitFlzibfFlzShared43907c81877608f7::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitFlzibfFlzShared43907c81877608f7::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitFlzibfFlzShared61feac312fa162b3::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitFlzibfFlzShared61feac312fa162b3::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitFlzibfFlzShared61feac312fa162b3::$classMap;
 
         }, null, ClassLoader::class);
     }
