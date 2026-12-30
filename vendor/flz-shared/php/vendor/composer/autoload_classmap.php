@@ -12,6 +12,7 @@ return array(
     'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessChecker' => $baseDir . '/src/AdminAccess/TemporaryAdminAccessChecker.php',
     'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessController' => $baseDir . '/src/AdminAccess/TemporaryAdminAccessController.php',
     'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessDeniedException' => $baseDir . '/src/AdminAccess/TemporaryAdminAccessDeniedException.php',
+    'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessHistoryViewerPolicy' => $baseDir . '/src/AdminAccess/TemporaryAdminAccessHistoryViewerPolicy.php',
     'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessManager' => $baseDir . '/src/AdminAccess/TemporaryAdminAccessManager.php',
     'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessManagerPolicy' => $baseDir . '/src/AdminAccess/TemporaryAdminAccessManagerPolicy.php',
     'OCA\\Flzibf\\Vendor\\Filzmann\\Shared\\AdminAccess\\TemporaryAdminAccessRepositoryInterface' => $baseDir . '/src/AdminAccess/TemporaryAdminAccessRepositoryInterface.php',

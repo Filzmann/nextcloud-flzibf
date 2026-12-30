@@ -13,7 +13,7 @@ use OCA\Flzibf\Service\AuthorizationService;
 
 final class IbfPermissionProvider implements PermissionProvider {
     private const CAPABILITIES = [
-        AuthorizationService::IBF_PLANNING => ['ibf.planning.manage', 'IBF-Fortbildungen planen', 'Fortbildungsstammdaten, Terminblöcke und Anmeldungen verwalten'],
+        AuthorizationService::IBF_PLANNING => [IbfCapability::PLANNING_MANAGE, 'IBF-Fortbildungen planen', 'Fortbildungsstammdaten, Terminblöcke und Anmeldungen verwalten'],
     ];
 
     public function __construct(private IbfPermissionSourceInterface $source) {}
@@ -32,9 +32,17 @@ final class IbfPermissionProvider implements PermissionProvider {
             $rules[] = $this->rule($permission, $label, $detail, 'all', $temporaryAdmin);
         }
         $rules[] = $this->rule(
-            'ibf.admin_access.manage',
+            IbfCapability::ADMIN_ACCESS_MANAGE,
             'Admin-Vollzugriff verwalten',
-            'Historie lesen sowie Freigaben ausschließlich für aktuelle native Administrationskonten erteilen oder widerrufen',
+            'Freigaben ausschließlich für aktuelle native Administrationskonten erteilen oder widerrufen',
+            'all',
+            PermissionCondition::group('Datenschutzbeauftragte'),
+            'flzibf:TemporaryAdminAccessService',
+        );
+        $rules[] = $this->rule(
+            IbfCapability::ADMIN_ACCESS_READ,
+            'Admin-Vollzugriff-Historie lesen',
+            'Historie der Admin-Vollzugriffe lesen',
             'all',
             PermissionCondition::group('Datenschutzbeauftragte'),
             'flzibf:TemporaryAdminAccessService',

@@ -331,6 +331,7 @@ namespace Flzibf\Tests {
                 $permissions = array_map(static fn($rule) => $rule->permission(), $provider->collect()->rules());
                 assertTrue(in_array('ibf.planning.manage', $permissions, true), 'ibf.planning.manage vorhanden');
                 assertTrue(in_array('ibf.admin_access.manage', $permissions, true), 'ibf.admin_access.manage vorhanden');
+                assertTrue(in_array('ibf.admin_access.read', $permissions, true), 'ibf.admin_access.read vorhanden');
             });
         }
     }

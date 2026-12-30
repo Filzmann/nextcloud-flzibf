@@ -32,6 +32,19 @@ final class RoleSettingsService {
         return ['ibfPlanningRoles' => $this->rolesForCapability(AuthorizationService::IBF_PLANNING)];
     }
 
+    /** @return list<string> Alle persistiert verwendeten Rollenschlüssel über alle Capabilities, sortiert. */
+    public function allUsedRoleKeys(): array {
+        $keys = [];
+        foreach (array_keys(self::CONFIG_KEYS) as $capability) {
+            foreach ($this->rolesForCapability($capability) as $roleKey) {
+                $keys[$roleKey] = true;
+            }
+        }
+        $list = array_keys($keys);
+        sort($list, SORT_STRING);
+        return $list;
+    }
+
     /** @return list<string> */
     public function rolesForCapability(string $capability): array {
         if (!isset(self::CONFIG_KEYS[$capability])) {

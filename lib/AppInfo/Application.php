@@ -10,7 +10,9 @@ use OCA\Flzibf\Capability\IbfParticipantCountsCapability;
 use OCA\Flzibf\Capability\ProductFamilyCapability;
 use OCA\Flzibf\Contract\OrganizationSnapshotSource;
 use OCA\Flzibf\Listener\DemoContentStateChangedListener;
+use OCA\Flzibf\Listener\OrganizationRoleUsageQueryListener;
 use OCA\Flzibf\Listener\StandaloneNavigationListener;
+use OCA\FlzOrganization\PublicApi\V1\OrganizationRoleUsageQueryEvent;
 use OCA\Flzibf\Permission\IbfPermissionProviderListener;
 use OCA\Flzibf\Permission\IbfPermissionSourceInterface;
 use OCA\Flzibf\Permission\NextcloudIbfPermissionSource;
@@ -81,6 +83,12 @@ final class Application extends App implements IBootstrap
         {
             $context->registerEventListener(RegisterPermissionProvidersEvent::class, IbfPermissionProviderListener::class);
         }
+
+        // Unbedingt registrieren (kein class_exists-Guard): Beim App-Boot ist der flz_organization-
+        // Autoloader je nach Ladereihenfolge noch nicht aktiv, ein Guard würde den Listener
+        // dauerhaft verlieren. Standalone (flz_organization fehlt) schadet die Registrierung
+        // nicht — das Event wird dann nie dispatcht, der Listener prüft per instanceof.
+        $context->registerEventListener(OrganizationRoleUsageQueryEvent::class, OrganizationRoleUsageQueryListener::class);
 
         $context->registerServiceAlias(OrganizationSnapshotSource::class, UnifiedOrganizationSnapshotSource::class);
         $context->registerServiceAlias(IbfPrivacySource::class, NextcloudIbfPrivacySource::class);

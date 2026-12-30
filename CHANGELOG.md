@@ -4,6 +4,12 @@ All notable changes to this app will be documented in this file. The format is b
 
 ## [Unreleased]
 
+- Capability-Brücke (2026-12-29): Neue Konstantenklasse `lib/Permission/IbfCapability.php` verknüpft die Runtime-Capability `AuthorizationService::IBF_PLANNING` über `RUNTIME_KEY_MAP` mit genau dem Matrix-Key `ibf.planning.manage`, den `IbfPermissionProvider` projiziert; Admin-Access-Keys kommen ebenfalls aus der Konstantenklasse. Vertragstest `tests/Z5IbfCapabilityContractTest.php` sichert die vollständige Abdeckung beider Richtungen. PHP- und JS-Suite grün.
+
+- - Graduelle Berechtigungen (2026-12-29, Simon): Admin-Vollzugriff aufgeteilt — `ibf.admin_access.manage` (Freigaben erteilen/widerrufen) und `ibf.admin_access.read` (Historie lesen). Test: Z4IbfCompletionContractTest, PHP-Suite grün.
+
+- Rollenschlüssel-Nutzung an flz_organization gemeldet: Neuer optionaler Provider-Listener `lib/Listener/OrganizationRoleUsageQueryListener.php` beantwortet das öffentliche `OrganizationRoleUsageQueryEvent` (V1) mit allen persistiert verwendeten Rollenschlüsseln (`RoleSettingsService::allUsedRoleKeys()`, Default `deputy_pdl`/`pdl` bzw. gespeicherte Zuordnung). Unbedingte Registrierung in `Application::register` (kein `class_exists`-Guard — Boot-Reihenfolge; Standalone: Event wird nie dispatcht, instanceof-Prüfung im Listener). Damit sperrt flz_organization die Bearbeitung verwendeter Rollenschlüssel. Test: `tests/ZOrganizationRoleUsageQueryListenerTest.php`; PHP-Suite grün (67 passed, 0 failed).
+
 - FR-02 Teil 4 (2026-12-20): Öffentlicher V1-Handshake vollständig — neue `lib/PublicApi/V1/Contract.php` (APP_ID/VERSION `1.0`/`supports()`), `ProductFamilyCapability` deklariert additiv `version = Contract::VERSION`; bestehende Vertragskonstanten (`CONTRACT_VERSION`) an `Contract::VERSION` gekoppelt. Test: `tests/Contract/ProductFamilyCapabilityV1ContractTest.php` (Handshake, Version im Payload, exakte V1-Schlüsselmenge); PHP-Suite grün.
 
 ### Added
