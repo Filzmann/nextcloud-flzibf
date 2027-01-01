@@ -2,6 +2,32 @@
 
 declare(strict_types=1);
 
+namespace OCP {
+    if (!interface_exists(IUser::class)) {
+        interface IUser {}
+    }
+}
+
+namespace {
+    if (!class_exists('OC')) {
+        class OC {
+            public static $server;
+        }
+        class FlzibfFakeServer {
+            public function getAppManager(): \OCP\App\IAppManager {
+                return new class implements \OCP\App\IAppManager {
+                    public function isEnabledForUser($appId, $user = null): bool {
+                        return in_array($appId, ['flz_data_protection', 'flz_permission_matrix'], true);
+                    }
+                    public function getAppInstalledVersions(bool $onlyEnabled = false): array { return []; }
+                    public function getEnabledApps(): array { return ['flz_data_protection', 'flz_permission_matrix']; }
+                };
+            }
+        }
+        \OC::$server = new FlzibfFakeServer();
+    }
+}
+
 namespace Flzibf\Tests {
     use Flzibf\Tests\Support\InMemoryDatabase;
     use InvalidArgumentException;
