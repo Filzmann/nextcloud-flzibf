@@ -18,7 +18,7 @@
 - Capability-Vertrag ibf-participant-counts-v1 (Aggregate) für flzbqplanung
 - App-lokaler Admin-Vollzugriff (ADR 0004): Tabelle flzibf_admin_access, max. 24 h]]></description>
   <author>Filzmann Team</author>
-  <version>0.1.0-dev.1</version>
+  <version>0.1.0-dev.2</version>
   <licence>agpl</licence>
   <namespace>Flzibf</namespace>
   <category>tools</category>

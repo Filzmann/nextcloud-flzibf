@@ -9,6 +9,7 @@ use OCA\Flzibf\Capability\ProductFamilyCapability;
 use OCA\Flzibf\Contract\OrganizationSnapshotSource;
 use OCA\Flzibf\Listener\DemoContentStateChangedListener;
 use OCA\Flzibf\Listener\StandaloneNavigationListener;
+use OCA\Flzibf\Permission\IbfPermissionChangeHandlerListener;
 use OCA\Flzibf\Permission\IbfPermissionProviderListener;
 use OCA\Flzibf\Permission\IbfPermissionSourceInterface;
 use OCA\Flzibf\Permission\NextcloudIbfPermissionSource;
@@ -27,6 +28,7 @@ use OCA\Flzibf\Vendor\Filzmann\Shared\AdminAccess\TemporaryAdminAccessService;
 use OCA\Flzibf\Vendor\Filzmann\Shared\Event\DemoContentStateChangedEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterPersonalDataProvidersEvent;
 use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
+use OCA\FlzPermissionMatrix\PublicApi\V1\RegisterPermissionChangeHandlersEvent;
 use OCA\FlzPermissionMatrix\PublicApi\V1\RegisterPermissionProvidersEvent;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
@@ -77,6 +79,11 @@ final class Application extends App implements IBootstrap
         if (class_exists(RegisterPermissionProvidersEvent::class))
         {
             $context->registerEventListener(RegisterPermissionProvidersEvent::class, IbfPermissionProviderListener::class);
+        }
+
+        if (class_exists(RegisterPermissionChangeHandlersEvent::class))
+        {
+            $context->registerEventListener(RegisterPermissionChangeHandlersEvent::class, IbfPermissionChangeHandlerListener::class);
         }
 
         $context->registerServiceAlias(OrganizationSnapshotSource::class, UnifiedOrganizationSnapshotSource::class);

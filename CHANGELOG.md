@@ -6,6 +6,7 @@ All notable changes to this app will be documented in this file. The format is b
 
 ### Added
 
+- PermissionChangeHandler: `IbfPermissionChangeHandler` (Detailed-Vertrag, Capability `ibf.planning.manage`) registriert das App am `right-change`-Event der flz_permission_matrix; Grant/Revoke schreibt die native Rollenliste (`RoleSettingsService::update`) der IBF-PlanungsCapability.
 - IBF domain fully migrated from `flzbqplanung` into this app (App-ID `flzibf`): `IbfController`, `IbfWebhookController`, IBF services (`IbfSyncService`, `IbfInitialSyncService`, `IbfOutboundSyncService`), `IbfSyncRepository`, `lib/Sync/*` (`IbfSyncConfig`, `IbfSyncSignature`).
 - Tables `flzibf_fortbildungen`, `flzibf_termine`, `flzibf_anmeldungen`, `flzibf_sync_state` (migrations `Version000001Date202701010001`–`...0004`) plus mirrored temporary admin access table `flzibf_admin_access` (`Version000002Date202701010001`, group `Datenschutzbeauftragte`, max 24 h, ADR 0004).
 - Routes: page `flzibf.page.index`; `/api/ibf-sync/webhook|health` (POST, HMAC-SHA256, Replay-Fenster 300 s); `/api/ibf/*`; `/api/admin/full-access*`.
